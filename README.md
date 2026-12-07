@@ -1,10 +1,10 @@
-# PrepNova
+# PrepBuddy
 
-**Live Deployment URL:** `[Pending Deployment: Add Vercel Frontend URL]` | **AI Service Health:** `https://ai-prepnova.duckdns.org/health`
+**Live Deployment URL:** `[Pending Deployment: Add Vercel Frontend URL]` | **AI Service Health:** `https://ai-prepbuddy.duckdns.org/health`
 
-PrepNova is an enterprise-grade, AI-powered mock interview simulator and technical preparation workspace featuring a Node.js/Express backend, MongoDB persistence, a Python FastAPI AI extraction & LangGraph microservice, and a responsive React frontend styled with modern SaaS design tokens.
+PrepBuddy is an AI-powered mock interview simulator and technical preparation workspace featuring a Node.js/Express backend, MongoDB persistence, a Python FastAPI AI extraction & LangGraph microservice, and a responsive React frontend styled with modern SaaS design tokens.
 
-PrepNova supports both **Complete Comprehensive Mock Interviews** (covering behavioral, project ownership, core skills, technical concepts, workplace scenarios, and HR) and **Section-Based Interview Practice** (hyper-targeted preparation across 17 curated technical categories and custom candidate-defined topics).
+PrepBuddy supports both **Complete Comprehensive Mock Interviews** (covering behavioral, project ownership, core skills, technical concepts, workplace scenarios, and HR) and **Section-Based Interview Practice** (hyper-targeted preparation across 17 curated technical categories and custom candidate-defined topics).
 
 ---
 
@@ -23,7 +23,7 @@ PrepNova supports both **Complete Comprehensive Mock Interviews** (covering beha
 
 ## Current Implementation Audit
 
-The following table documents the audited status of every feature in the PrepNova repository:
+The following table documents the audited status of every feature in the PrepBuddy repository:
 
 | Feature | Status | Real / Mock / Partial | Frontend Connected | Backend Connected | Database | AI Integration | Code Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -52,7 +52,7 @@ The following table documents the audited status of every feature in the PrepNov
 
 ## Section-Based Interview Practice
 
-PrepNova's Section-Based Interview Practice allows candidates to prepare for specific technical topics and realistic workplace challenges without running through a full 7-section interview.
+PrepBuddy's Section-Based Interview Practice allows candidates to prepare for specific technical topics and realistic workplace challenges without running through a full 7-section interview.
 
 ```mermaid
 flowchart LR
@@ -186,7 +186,7 @@ practiceMode, selectedSections, sectionWiseEvaluations)]
 ## OAuth / OpenID Connect Authentication
 
 ### Overview
-PrepNova features a complete, enterprise-grade, production-ready OAuth 2.0 and OpenID Connect (OIDC) authentication architecture. It supports Google Sign-In with mandatory **PKCE (`S256`)**, cryptographically secure single-use **State** validation, and OIDC **Nonce** verification against Google's public JWKS certificates (`RS256`).
+PrepBuddy features a complete, enterprise-grade, production-ready OAuth 2.0 and OpenID Connect (OIDC) authentication architecture. It supports Google Sign-In with mandatory **PKCE (`S256`)**, cryptographically secure single-use **State** validation, and OIDC **Nonce** verification against Google's public JWKS certificates (`RS256`).
 
 ### Authentication Flow Diagram
 
@@ -194,7 +194,7 @@ PrepNova features a complete, enterprise-grade, production-ready OAuth 2.0 and O
 sequenceDiagram
     participant U as User
     participant F as Frontend (Port 5173)
-    participant B as PrepNova Backend (Port 5000)
+    participant B as PrepBuddy Backend (Port 5000)
     participant O as OAuth Provider (Google)
     participant DB as MongoDB (User Collection)
 
@@ -212,7 +212,7 @@ sequenceDiagram
     B->>B: Verify ID token signature (JWKS RS256), iss, aud, exp, nonce
     B->>DB: Find existing OAuth identity / Link verified email / Create user
     DB-->>B: Return resolved MongoDB User
-    B->>B: Generate PrepNova JWT + short-lived single-use handoff ticket
+    B->>B: Generate PrepBuddy JWT + short-lived single-use handoff ticket
     B-->>F: 302 Redirect /login?oauth_ticket=pnt_...
     F->>B: POST /api/auth/oauth/exchange { ticket }
     B->>B: Validate & burn ticket (single-use)
@@ -290,8 +290,9 @@ Run the backend unit tests, frontend production build, and AI service tests from
 
 ```powershell
 cd backend
-node --test --test-concurrency=1 tests/unit/*.test.js
+npm run test:unit
 cd ..\frontend
+node --test tests/frontend_utils.test.mjs
 npm run build
 cd ..\AIService
 python -m unittest discover -s tests -p "test_*.py" -v
@@ -299,11 +300,10 @@ python -m unittest discover -s tests -p "test_*.py" -v
 
 ### Test Coverage Results
 
-- Backend unit tests: **117 tests across 30 suites; 0 failures**.
-- AI service tests: **43 tests passed**.
-- Frontend: production build succeeds; a browser UI test runner is not configured in `package.json`.
-- Topic-only interview coverage verifies selected standard/custom topic validation and blueprint scoping; the API persistence integration test requires MongoDB.
-- Full backend integration tests run with `npm test` from `backend` and require MongoDB at `mongodb://127.0.0.1:27017/prepnova_test`.
+- Backend unit tests: **143 passed across 34 suites; 0 failures** (`83.11%` line coverage, `82.23%` function coverage, `71.56%` branch coverage via `npm run test:coverage`).
+- Backend integration tests: **91 passed across 7 suites; 0 failures** against local MongoDB (`mongodb://127.0.0.1:27017/prepnova_test`; `edge_cases.test.js` additionally exercised live local `AIService`).
+- AI service tests: **48 passed; 0 failures** (`python -m unittest discover -s tests -p "test_*.py" -v`).
+- Frontend unit tests & build: **9 passed; 0 failures** (`node --test tests/frontend_utils.test.mjs`) and Vite production build succeeded (`0` errors).
 
 ---
 

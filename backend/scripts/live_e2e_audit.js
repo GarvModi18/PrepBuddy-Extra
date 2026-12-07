@@ -20,7 +20,7 @@ function assert(condition, message) {
 
 async function runLiveAudit() {
   console.log('====================================================');
-  console.log('PrepNova Live End-to-End System & Security Audit');
+  console.log('PrepBuddy Live End-to-End System & Security Audit');
   console.log('Testing against Live Express API:', BASE_URL);
   console.log('====================================================\n');
 
@@ -268,7 +268,7 @@ Requirements:
   });
   const htmlText = await pdfRes.text();
   assert(pdfRes.status === 200, 'Printable PDF/HTML endpoint returns 200');
-  assert(htmlText.includes('PrepNova Mock Interview Performance Report') || htmlText.includes('PrepNova Performance Report'), 'Printable report contains valid HTML assessment template');
+  assert(htmlText.includes('PrepBuddy Mock Interview Performance Report') || htmlText.includes('PrepBuddy Performance Report'), 'Printable report contains valid HTML assessment template');
   assert(htmlText.includes('window.print()'), 'Printable report auto-triggers browser print dialog');
 
   // History listing

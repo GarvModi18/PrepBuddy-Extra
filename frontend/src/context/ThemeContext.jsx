@@ -6,7 +6,7 @@ export function ThemeProvider({ children }) {
   // Theme options: 'light' | 'dark'
   const [theme, setThemeState] = useState(() => {
     try {
-      const saved = localStorage.getItem('prepnova_theme');
+      const saved = localStorage.getItem('prepbuddy_theme') || localStorage.getItem('prepbuddy_theme');
       if (saved) {
         const normalized = saved.toLowerCase();
         if (normalized === 'light' || normalized === 'dark') {
@@ -41,7 +41,7 @@ export function ThemeProvider({ children }) {
     const normalized = (newTheme || 'dark').toLowerCase() === 'light' ? 'light' : 'dark';
     setThemeState(normalized);
     try {
-      localStorage.setItem('prepnova_theme', normalized);
+      localStorage.setItem('prepbuddy_theme', normalized);
     } catch (_) {}
     applyTheme(normalized);
   };

@@ -1,5 +1,5 @@
 /**
- * Evaluates password strength against PrepNova security rules:
+ * Evaluates password strength against PrepBuddy security rules:
  * 1. At least 6 characters long
  * 2. At least one uppercase letter (A–Z)
  * 3. At least one lowercase letter (a–z)

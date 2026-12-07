@@ -3,12 +3,16 @@ import uuid
 import tempfile
 from typing import Optional
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
-from app.services.document.pdf_parser import extract_pdf_text
-from app.services.document.ocr import ocr_pdf
+
+from app.core.config import settings
 from app.services.document.cleaner import clean_text, has_meaningful_text
+from app.services.document.pipeline import (
+    is_supported_pdf,
+    extract_and_clean_pdf_text,
+    index_extracted_document,
+)
 from app.services.extraction.jd_extractor import JDExtractor
 from app.services.processing.chunker import jd_to_documents
-from app.services.vectorstore.chroma_store import ChromaStore
 
 router = APIRouter(prefix="/jd", tags=["JD"])
 
@@ -19,85 +23,58 @@ async def extract_jd(
     text: Optional[str] = Form(None),
     user_id: Optional[str] = Form(None),
     document_id: Optional[str] = Form(None),
-    index_document: bool = Form(False)
+    index_document: bool = Form(False),
 ):
-
-    # Case 1: Directly pasted JD text
     if text and text.strip():
-
         jd_text = clean_text(text)
-
-    # Case 2: JD uploaded as PDF
     elif file:
-
-        if file.content_type != "application/pdf":
+        if not is_supported_pdf(file):
             raise HTTPException(
                 status_code=400,
-                detail="Only PDF files are supported."
+                detail="Only PDF files (.pdf) are supported.",
             )
 
-        with tempfile.NamedTemporaryFile(
-            delete=False,
-            suffix=".pdf"
-        ) as temp_file:
-
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as temp_file:
             temp_file.write(await file.read())
             temp_path = temp_file.name
 
         try:
-            try:
-                # First try normal PDF text extraction
-                jd_text = extract_pdf_text(temp_path)
-
-                # If PDF has little/no text, use OCR
-                if not has_meaningful_text(jd_text):
-                    try:
-                        jd_text = ocr_pdf(temp_path)
-                    except Exception:
-                        pass
-
-                jd_text = clean_text(jd_text)
-            except ValueError as ve:
-                raise HTTPException(status_code=400, detail=str(ve))
+            jd_text, _ = extract_and_clean_pdf_text(temp_path)
         finally:
-            os.remove(temp_path)
-
+            if os.path.exists(temp_path):
+                os.remove(temp_path)
     else:
         raise HTTPException(
             status_code=400,
-            detail="Provide either JD text or a PDF file."
+            detail="Provide either JD text or a PDF file.",
         )
 
-    # Make sure we actually obtained useful text
     if not has_meaningful_text(jd_text):
         raise HTTPException(
             status_code=400,
-            detail="Could not extract meaningful JD content."
+            detail="Could not extract meaningful JD content.",
         )
 
-    # JD-specific categorization
-    extractor = JDExtractor()
+    if not settings.groq_api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Job description extraction requires GROQ_API_KEY. Add a valid key to AIService/.env or backend/.env, then restart the AI service.",
+        )
 
-    result = extractor.extract(jd_text)
+    try:
+        result = JDExtractor().extract(jd_text)
+    except Exception as extract_err:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Job description text was extracted, but AI parsing failed. ({extract_err})",
+        ) from extract_err
 
-    # Index into ChromaDB if requested
-    indexed = False
-    chunks_count = 0
-    computed_chunks = []
     doc_id = document_id or str(uuid.uuid4())
-
-    if index_document and user_id:
-        documents = jd_to_documents(result)
-        if documents:
-            store = ChromaStore()
-            computed_chunks = store.add_documents(
-                documents=documents,
-                user_id=user_id,
-                document_id=doc_id,
-                document_type="jd",
-            )
-            indexed = True
-            chunks_count = len(documents)
+    indexed, chunks_count, computed_chunks = (
+        index_extracted_document(result, jd_to_documents, user_id, doc_id, "jd")
+        if index_document
+        else (False, 0, [])
+    )
 
     return {
         "success": True,
@@ -106,5 +83,5 @@ async def extract_jd(
         "chunks_count": chunks_count,
         "chunks": computed_chunks,
         "document_id": doc_id if indexed else document_id,
-        "user_id": user_id
+        "user_id": user_id,
     }

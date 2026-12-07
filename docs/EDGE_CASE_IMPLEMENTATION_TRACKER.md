@@ -1,6 +1,6 @@
-# PrepNova Edge-Case Implementation Tracker & Requirement Traceability Matrix
+# PrepBuddy Edge-Case Implementation Tracker & Requirement Traceability Matrix
 
-This document tracks every requirement, edge case, and acceptance criterion defined in **`PrepNova_Edge_Case_Analysis.pdf`** across the PrepNova application stack (React frontend, Express backend, FastAPI AI/RAG service, LangGraph, ChromaDB, and MongoDB).
+This document tracks every requirement, edge case, and acceptance criterion defined in **`PrepBuddy_Edge_Case_Analysis.pdf`** across the PrepBuddy application stack (React frontend, Express backend, FastAPI AI/RAG service, LangGraph, ChromaDB, and MongoDB).
 
 ## Legend
 - **Status**: `PASS` | `FAIL` | `PARTIAL` | `NOT YET TESTED`

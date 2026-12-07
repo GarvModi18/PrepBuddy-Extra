@@ -158,7 +158,7 @@ describe("Express-to-FastAPI AI & RAG Integration Tests", () => {
             },
             education: [{ degree: "B.Tech Computer Science", institution: "Tech University" }],
             experience: [{ company: "Acme Corp", role: "Software Engineer", start_date: "2022", end_date: "2024" }],
-            projects: [{ name: "PrepNova", technologies: ["React", "FastAPI"] }],
+            projects: [{ name: "PrepBuddy", technologies: ["React", "FastAPI"] }],
             certifications: ["AWS Certified Developer"]
           }
         };

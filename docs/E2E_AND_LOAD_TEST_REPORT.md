@@ -1,7 +1,7 @@
-# PrepNova: Verification, End-to-End & Performance Testing Report
+# PrepBuddy: Verification, End-to-End & Performance Testing Report
 
-**Project**: PrepNova — RAG-based Adaptive Mock Interview Platform  
-**Authors**: PrepNova Team (DevOps & Test Lead: Jaimin Trivedi; Backend Testing: Kush Dani, Varunee Agrawal; AI Testing: Krisha Shah, Garv Modi; Frontend QA: Hardi Dhadhal, Shruti Makwana, Dev Patel)  
+**Project**: PrepBuddy — RAG-based Adaptive Mock Interview Platform  
+**Authors**: PrepBuddy Team (DevOps & Test Lead: Jaimin Trivedi; Backend Testing: Kush Dani, Varunee Agrawal; AI Testing: Krisha Shah, Garv Modi; Frontend QA: Hardi Dhadhal, Shruti Makwana, Dev Patel)  
 **Date**: November 16, 2026  
 **Document Ref**: Report #11 Deliverable (Week 12–13) & Report #12 Verification Audit  
 
@@ -9,14 +9,14 @@
 
 ## 1. Executive Summary & Verification Matrix
 
-This report provides an evidence-based audit of all verification artifacts, test suites, and load test specifications across the PrepNova codebase on branch `main`.
+This report provides an evidence-based audit of all verification artifacts, test suites, and load test specifications across the PrepBuddy codebase on branch `main`.
 
 | Verification Category | Status | Count / Metrics | Details |
 | :--- | :---: | :---: | :--- |
 | **Backend Unit & Contract Suite** | **PASS** | **110 / 110 tests (28 suites)** | Node.js native test runner, 2.19s total duration |
 | **AI Microservice Suite** | **PASS** | **40 / 40 tests** | Python `unittest`, 4.64s total duration |
 | **Frontend Production Build** | **PASS** | **0 errors, 2,290 modules** | Vite v5.4.21, 11.33s compile duration |
-| **ChromaDB Multi-Collection Isolation** | **PASS** | **3 distinct collections** | `prepnova_resumes`, `prepnova_jds`, `prepnova_role_kb` |
+| **ChromaDB Multi-Collection Isolation** | **PASS** | **3 distinct collections** | `PrepBuddy_resumes`, `PrepBuddy_jds`, `PrepBuddy_role_kb` |
 | **ChromaDB Durability & Rehydration** | **PASS** | **100% idempotent** | Zero-loss recovery from MongoDB `DocumentChunk` |
 | **Document Authorization & Security** | **PASS** | **Strict 401 & 403 enforcement** | Microservice key check + document ownership verification |
 
@@ -108,7 +108,7 @@ The following are design SLA requirements defined in the course Project Plan (IT
 ## 4. ChromaDB Durability & Security Audit Findings
 
 1. **Collection Separation**:
-   - Resumes, JDs, and Role KB records are strictly partitioned into `prepnova_resumes`, `prepnova_jds`, and `prepnova_role_kb`.
+   - Resumes, JDs, and Role KB records are strictly partitioned into `PrepBuddy_resumes`, `PrepBuddy_jds`, and `PrepBuddy_role_kb`.
 2. **MongoDB Durable Vectors**:
    - Pre-computed 384-d vectors are stored in MongoDB `DocumentChunk` records with compound unique index `{ userId: 1, documentType: 1, documentId: 1, chunkIndex: 1 }`.
    - Embeddings are decoupled from the parent document, avoiding MongoDB 16 MB document size limits.

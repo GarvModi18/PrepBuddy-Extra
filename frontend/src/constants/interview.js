@@ -1,13 +1,39 @@
 /**
- * Shared constants for the live interview flow.
- * Keeping storage keys and defaults in one place avoids typos and makes
- * the values easy to change later.
+ * Shared constants and storage keys for the PrepBuddy interview flow.
+ * Keeping storage keys and defaults in one place avoids typos and duplication.
  */
 
 export const STORAGE_KEYS = Object.freeze({
-  ROLE: 'prepnova_role',
-  DIFFICULTY: 'prepnova_difficulty',
-  SESSION_ID: 'prepnova_session_id',
+  TOKEN: 'prepbuddy_token',
+  USER: 'prepbuddy_user',
+  THEME: 'prepbuddy_theme',
+  ROLE: 'prepbuddy_role',
+  DIFFICULTY: 'prepbuddy_difficulty',
+  SESSION_ID: 'prepbuddy_session_id',
+  QUESTION_COUNT: 'prepbuddy_question_count',
+  PRACTICE_MODE: 'prepbuddy_practice_mode',
+  SELECTED_SECTIONS: 'prepbuddy_selected_sections',
+  RESUME_ID: 'prepbuddy_resume_id',
+  RESUME_DOC: 'prepbuddy_resume_doc',
+  RESUME_NAME: 'prepbuddy_resume_name',
+  UPLOADED_RESUME: 'prepbuddy_uploaded_resume',
+  JD_ID: 'prepbuddy_jd_id',
+  JD_DOC: 'prepbuddy_jd_doc',
+  JD_TEXT: 'prepbuddy_jd_text',
+  JD_FILE_NAME: 'prepbuddy_jd_file_name',
+  JOB_DESCRIPTION: 'prepbuddy_job_description',
+  SOURCES: 'prepbuddy_sources',
+  MODE: 'prepbuddy_mode',
+  SESSION_MODE: 'prepbuddy_session_mode',
+  SKILLS: 'prepbuddy_skills',
+  FOCUS_AREAS: 'prepbuddy_focus_areas',
+  INTERVIEW_TYPES: 'prepbuddy_interview_types',
+  INDUSTRY: 'prepbuddy_industry',
+  EXPERIENCE: 'prepbuddy_experience',
+  HISTORY: 'prepbuddy_history',
+  RESUME_DATA: 'prepbuddy_resume',
+  SAVED_SKILLS: 'prepbuddy_saved_skills',
+  CUSTOM_CONFIG: 'prepbuddy_custom_config',
 });
 
 export const INTERVIEW_DEFAULTS = Object.freeze({
@@ -37,4 +63,3 @@ export const QUESTION_COUNT_OPTIONS = Object.freeze([
 /** Question shown when the backend cannot be reached. */
 export const buildFallbackQuestion = (role) =>
   `Explain the core architectural principles and state lifecycle in ${role}.`;
-

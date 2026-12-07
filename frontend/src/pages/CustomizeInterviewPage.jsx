@@ -24,22 +24,22 @@ export default function CustomizeInterviewPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const mode = location.state?.mode || localStorage.getItem('prepnova_session_mode') || 'role';
+  const mode = location.state?.mode || localStorage.getItem('prepbuddy_session_mode') || 'role';
   const roleRequiredModes = ['role', 'resume_role', 'role_jd', 'resume_jd_role'];
   const isRoleMode = roleRequiredModes.includes(mode);
-  const targetRole = isRoleMode ? (location.state?.role || localStorage.getItem('prepnova_role') || '') : '';
-  const resumeId = location.state?.resumeId || localStorage.getItem('prepnova_resume_id') || '';
-  const jdId = location.state?.jdId || localStorage.getItem('prepnova_jd_id') || '';
+  const targetRole = isRoleMode ? (location.state?.role || localStorage.getItem('prepbuddy_role') || '') : '';
+  const resumeId = location.state?.resumeId || localStorage.getItem('prepbuddy_resume_id') || '';
+  const jdId = location.state?.jdId || localStorage.getItem('prepbuddy_jd_id') || '';
 
   // Practice Mode: Complete Interview vs Selected Sections
   const [practiceMode, setPracticeMode] = useState(() => {
-    return location.state?.practiceMode || localStorage.getItem('prepnova_practice_mode') || 'complete';
+    return location.state?.practiceMode || localStorage.getItem('prepbuddy_practice_mode') || 'complete';
   });
 
   // Section Selection State (for Selected Sections practice mode)
   const [selectedSections, setSelectedSections] = useState(() => {
     try {
-      const saved = location.state?.selectedSections || localStorage.getItem('prepnova_selected_sections');
+      const saved = location.state?.selectedSections || localStorage.getItem('prepbuddy_selected_sections');
       if (saved) return typeof saved === 'string' ? JSON.parse(saved) : saved;
     } catch (e) { /* ignore */ }
     return [];
@@ -59,7 +59,7 @@ export default function CustomizeInterviewPage() {
 
   // Section 3: Question Count Mode (per applicable section)
   const [questionCount, setQuestionCount] = useState(() => {
-    return localStorage.getItem('prepnova_question_count') || '6';
+    return localStorage.getItem('prepbuddy_question_count') || '6';
   });
 
   // Section 4: Mode
@@ -71,7 +71,7 @@ export default function CustomizeInterviewPage() {
 
     // 1. Extract from Resume (if present in state or localStorage)
     try {
-      const resumeRaw = location.state?.resumeDoc || localStorage.getItem('prepnova_resume_doc');
+      const resumeRaw = location.state?.resumeDoc || localStorage.getItem('prepbuddy_resume_doc');
       const resumeObj = typeof resumeRaw === 'string' ? JSON.parse(resumeRaw) : resumeRaw;
       const skillsObj = resumeObj?.parsedData?.skills || resumeObj?.skills;
       if (skillsObj) {
@@ -88,7 +88,7 @@ export default function CustomizeInterviewPage() {
 
     // 2. Extract from Job Description (if present)
     try {
-      const jdRaw = location.state?.jdDoc || localStorage.getItem('prepnova_jd_doc');
+      const jdRaw = location.state?.jdDoc || localStorage.getItem('prepbuddy_jd_doc');
       const jdObj = typeof jdRaw === 'string' ? JSON.parse(jdRaw) : jdRaw;
       const jdSkills = jdObj?.parsedData?.required_skills || jdObj?.parsedData?.skills;
       if (Array.isArray(jdSkills)) {
@@ -167,11 +167,11 @@ export default function CustomizeInterviewPage() {
     let resumeDoc = null;
     let jdDoc = null;
     try {
-      const rRaw = location.state?.resumeDoc || localStorage.getItem('prepnova_resume_doc');
+      const rRaw = location.state?.resumeDoc || localStorage.getItem('prepbuddy_resume_doc');
       if (rRaw) resumeDoc = typeof rRaw === 'string' ? JSON.parse(rRaw) : rRaw;
     } catch (_) {}
     try {
-      const jRaw = location.state?.jdDoc || localStorage.getItem('prepnova_jd_doc');
+      const jRaw = location.state?.jdDoc || localStorage.getItem('prepbuddy_jd_doc');
       if (jRaw) jdDoc = typeof jRaw === 'string' ? JSON.parse(jRaw) : jRaw;
     } catch (_) {}
 
@@ -198,16 +198,16 @@ export default function CustomizeInterviewPage() {
       return;
     }
 
-    localStorage.setItem('prepnova_practice_mode', practiceMode);
-    localStorage.setItem('prepnova_selected_sections', JSON.stringify(selectedSections));
-    localStorage.setItem('prepnova_difficulty', difficulty);
-    localStorage.setItem('prepnova_question_count', String(questionCount));
-    localStorage.setItem('prepnova_mode', interviewMode);
-    localStorage.setItem('prepnova_skills', JSON.stringify(selectedSkills));
+    localStorage.setItem('prepbuddy_practice_mode', practiceMode);
+    localStorage.setItem('prepbuddy_selected_sections', JSON.stringify(selectedSections));
+    localStorage.setItem('prepbuddy_difficulty', difficulty);
+    localStorage.setItem('prepbuddy_question_count', String(questionCount));
+    localStorage.setItem('prepbuddy_mode', interviewMode);
+    localStorage.setItem('prepbuddy_skills', JSON.stringify(selectedSkills));
     if (isRoleMode && targetRole) {
-      localStorage.setItem('prepnova_role', targetRole);
+      localStorage.setItem('prepbuddy_role', targetRole);
     } else {
-      localStorage.removeItem('prepnova_role');
+      localStorage.removeItem('prepbuddy_role');
     }
 
     navigate('/review', {
@@ -495,7 +495,7 @@ export default function CustomizeInterviewPage() {
                         : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
-                    {isSelected ? '✓ ' : '+ '}{skill}
+                    {isSelected ? 'âœ“ ' : '+ '}{skill}
                   </button>
                 );
               })}

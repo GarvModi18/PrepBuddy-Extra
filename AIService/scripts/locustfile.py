@@ -1,5 +1,5 @@
 """
-PrepNova AI Service Locust Load Test Suite
+PrepBuddy AI Service Locust Load Test Suite
 
 Tests:
 1. Health check latency (/health)

@@ -239,7 +239,7 @@ export default function ResumeAnalysisPage() {
   // Resume Data State (initializes from active resume if available)
   const [resumeData, setResumeData] = useState(() => {
     try {
-      const activeDoc = localStorage.getItem('prepnova_resume_doc');
+      const activeDoc = localStorage.getItem('prepbuddy_resume_doc');
       if (activeDoc) {
         const doc = JSON.parse(activeDoc);
         const sizeStr = typeof doc.fileSize === 'number'
@@ -258,7 +258,7 @@ export default function ResumeAnalysisPage() {
           parsedData: parsed
         };
       }
-      const saved = localStorage.getItem('prepnova_uploaded_resume');
+      const saved = localStorage.getItem('prepbuddy_uploaded_resume');
       if (saved) {
         const parsedSaved = JSON.parse(saved);
         if (parsedSaved.parsedData) return parsedSaved;
@@ -288,10 +288,10 @@ export default function ResumeAnalysisPage() {
             parsedData: parsedContent
           };
           setResumeData(parsed);
-          localStorage.setItem('prepnova_resume_id', latest.documentId);
-          localStorage.setItem('prepnova_resume_doc', JSON.stringify(latest));
-          localStorage.setItem('prepnova_resume_name', latest.originalFilename);
-          localStorage.setItem('prepnova_uploaded_resume', JSON.stringify(parsed));
+          localStorage.setItem('prepbuddy_resume_id', latest.documentId);
+          localStorage.setItem('prepbuddy_resume_doc', JSON.stringify(latest));
+          localStorage.setItem('prepbuddy_resume_name', latest.originalFilename);
+          localStorage.setItem('prepbuddy_uploaded_resume', JSON.stringify(parsed));
         }
       } catch (err) { /* silent fallback */ }
     };
@@ -347,11 +347,11 @@ export default function ResumeAnalysisPage() {
         parsedData: parsedContent
       };
       setResumeData(parsedResume);
-      localStorage.setItem('prepnova_uploaded_resume', JSON.stringify(parsedResume));
+      localStorage.setItem('prepbuddy_uploaded_resume', JSON.stringify(parsedResume));
       if (doc.documentId) {
-        localStorage.setItem('prepnova_resume_id', doc.documentId);
-        localStorage.setItem('prepnova_resume_doc', JSON.stringify(doc));
-        localStorage.setItem('prepnova_resume_name', file.name);
+        localStorage.setItem('prepbuddy_resume_id', doc.documentId);
+        localStorage.setItem('prepbuddy_resume_doc', JSON.stringify(doc));
+        localStorage.setItem('prepbuddy_resume_name', file.name);
       }
       setToastMessage('Resume parsed and extracted fields saved successfully.');
     } catch (err) {
@@ -371,10 +371,10 @@ export default function ResumeAnalysisPage() {
 
   const handleRemoveResume = () => {
     setResumeData(null);
-    localStorage.removeItem('prepnova_uploaded_resume');
-    localStorage.removeItem('prepnova_resume_id');
-    localStorage.removeItem('prepnova_resume_doc');
-    localStorage.removeItem('prepnova_resume_name');
+    localStorage.removeItem('prepbuddy_uploaded_resume');
+    localStorage.removeItem('prepbuddy_resume_id');
+    localStorage.removeItem('prepbuddy_resume_doc');
+    localStorage.removeItem('prepbuddy_resume_name');
   };
 
   const parsed = resumeData?.parsedData || {};
@@ -524,7 +524,7 @@ export default function ResumeAnalysisPage() {
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white truncate">{resumeData.fileName}</h3>
-                  <p className="text-xs text-slate-400 mt-0.5">Uploaded on {resumeData.uploadDate} • {resumeData.fileSize}</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Uploaded on {resumeData.uploadDate} â€¢ {resumeData.fileSize}</p>
                 </div>
               </div>
 
@@ -734,7 +734,7 @@ export default function ResumeAnalysisPage() {
                               </div>
                               {(exp.start_date || exp.end_date) && (
                                 <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">
-                                  {exp.start_date || 'Start'} — {exp.end_date || 'Present'}
+                                  {exp.start_date || 'Start'} â€” {exp.end_date || 'Present'}
                                 </span>
                               )}
                             </div>
@@ -829,7 +829,7 @@ export default function ResumeAnalysisPage() {
                             </div>
                             {(edu.start_year || edu.end_year) && (
                               <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                                {edu.start_year || ''} {edu.start_year && edu.end_year ? '—' : ''} {edu.end_year || ''}
+                                {edu.start_year || ''} {edu.start_year && edu.end_year ? 'â€”' : ''} {edu.end_year || ''}
                               </span>
                             )}
                           </div>
@@ -848,12 +848,12 @@ export default function ResumeAnalysisPage() {
                       <div className="flex flex-wrap gap-2">
                         {certifications.map((cert, idx) => (
                           <span key={`cert-${idx}`} className="badge-success text-xs">
-                            ✓ {cert}
+                            âœ“ {cert}
                           </span>
                         ))}
                         {achievements.map((ach, idx) => (
                           <span key={`ach-${idx}`} className="badge-primary text-xs">
-                            ★ {ach}
+                            â˜… {ach}
                           </span>
                         ))}
                       </div>
@@ -933,7 +933,7 @@ export default function ResumeAnalysisPage() {
                       <div className="flex flex-wrap gap-1.5">
                         {atsAnalysis.foundKeywords.map((kw, idx) => (
                           <span key={idx} className="badge-success text-xs">
-                            ✓ {kw}
+                            âœ“ {kw}
                           </span>
                         ))}
                       </div>

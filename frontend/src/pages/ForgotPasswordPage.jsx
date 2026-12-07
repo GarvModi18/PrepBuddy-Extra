@@ -225,7 +225,7 @@ export default function ForgotPasswordPage() {
               P
             </div>
             <div>
-              <span className="text-xl font-bold tracking-tight text-white">PrepNova</span>
+              <span className="text-xl font-bold tracking-tight text-white">PrepBuddy</span>
               <span className="block text-[11px] font-medium text-slate-400">Interview Intelligence</span>
             </div>
           </Link>
@@ -268,7 +268,7 @@ export default function ForgotPasswordPage() {
               <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">
                 P
               </div>
-              <span className="text-xl font-bold tracking-tight">PrepNova</span>
+              <span className="text-xl font-bold tracking-tight">PrepBuddy</span>
             </Link>
           </div>
 
@@ -305,7 +305,7 @@ export default function ForgotPasswordPage() {
                   </div>
                   <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Forgot password?</h2>
                   <p className="text-slate-500 dark:text-slate-400 text-sm mt-1.5 leading-relaxed">
-                    Enter the email address associated with your PrepNova account and we'll send you a 6-digit verification code.
+                    Enter the email address associated with your PrepBuddy account and we'll send you a 6-digit verification code.
                   </p>
                 </div>
 
@@ -450,7 +450,7 @@ export default function ForgotPasswordPage() {
                   </div>
                   <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Set new password</h2>
                   <p className="text-slate-500 dark:text-slate-400 text-sm mt-1.5 leading-relaxed">
-                    Create a strong, unique password to secure your PrepNova account.
+                    Create a strong, unique password to secure your PrepBuddy account.
                   </p>
                 </div>
 
@@ -467,7 +467,7 @@ export default function ForgotPasswordPage() {
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
                         className="input-field pr-10"
-                        placeholder="••••••••"
+                        placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                       />
                       <button
                         type="button"
@@ -491,7 +491,7 @@ export default function ForgotPasswordPage() {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         className="input-field pr-10"
-                        placeholder="••••••••"
+                        placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                       />
                       <button
                         type="button"
@@ -572,7 +572,7 @@ export default function ForgotPasswordPage() {
                   Password updated!
                 </h2>
                 <p className="text-slate-500 dark:text-slate-400 text-sm mt-2 leading-relaxed max-w-sm mx-auto">
-                  Your PrepNova password has been changed successfully. All previous sessions have been signed out.
+                  Your PrepBuddy password has been changed successfully. All previous sessions have been signed out.
                 </p>
 
                 <div className="mt-8">

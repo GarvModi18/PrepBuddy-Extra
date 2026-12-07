@@ -630,6 +630,14 @@ function roundScore(score) {
   return Math.round(clampScore(score) * 10) / 10;
 }
 
+const NON_ANSWER_PATTERN =
+  /^(?:idk|i do not know|i don't know|i dont know|dont know|no idea|i have no idea|not sure|i am not sure|i'm not sure|no clue|pass|skip|i cannot answer|i can't answer)$/;
+
+function isNonAnswer(answer) {
+  const normalized = String(answer || "").toLowerCase().replace(/[^a-z0-9']+/g, " ").trim();
+  return !normalized || NON_ANSWER_PATTERN.test(normalized);
+}
+
 function countDepthCues(answer) {
   const normalized = normalize(answer);
   return DEPTH_CUES.filter((cue) => normalized.includes(normalize(cue))).length;
@@ -813,6 +821,9 @@ module.exports = {
   findQuestion,
   evaluateAnswerLocally,
   isLowEffortAnswer,
+  isNonAnswer,
+  clampScore,
+  roundScore,
   getAvailableRoles,
   normalizeLevel,
   resolveRole

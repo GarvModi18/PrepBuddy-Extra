@@ -22,13 +22,13 @@ describe("Email Service & Template Rendering Unit Tests", () => {
     const sent = emailService.sentEmails[0];
     assert.ok(sent, "Email should be recorded in sentEmails");
     assert.strictEqual(sent.to, "candidate@example.com");
-    assert.strictEqual(sent.subject, "Reset your PrepNova password");
+    assert.strictEqual(sent.subject, "Reset your PrepBuddy password");
 
     // HTML validation
     assert.ok(sent.html.includes("582910"), "HTML must contain the OTP");
     assert.ok(sent.html.includes("Jaimin Trivedi"), "HTML must contain recipient name");
     assert.ok(sent.html.includes("10 minutes"), "HTML must contain expiration notice");
-    assert.ok(sent.html.includes("PrepNova"), "HTML must contain PrepNova branding");
+    assert.ok(sent.html.includes("PrepBuddy"), "HTML must contain PrepBuddy branding");
 
     // Plain text validation
     assert.ok(sent.text.includes("582910"), "Plain text must contain OTP");
@@ -46,9 +46,9 @@ describe("Email Service & Template Rendering Unit Tests", () => {
     assert.strictEqual(res.success, true);
     const sent = emailService.sentEmails[0];
     assert.ok(sent);
-    assert.strictEqual(sent.subject, "Your PrepNova password was changed");
+    assert.strictEqual(sent.subject, "Your PrepBuddy password was changed");
     assert.ok(sent.html.includes("successfully changed"));
-    assert.ok(sent.html.includes("support@prepnova.com"));
+    assert.ok(sent.html.includes("support@prepbuddy.com"));
     assert.ok(sent.text.includes("successfully changed"));
   });
 

@@ -5,7 +5,8 @@ const { isLowEffortAnswer } = require("../../src/services/questionBank.service")
 const {
   finalizeSessionEvaluation,
   endInterview,
-  retryReport
+  retryReport,
+  getInterviewReport
 } = require("../../src/controllers/interview.controller");
 const { aiServiceClient } = require("../../src/services/aiService.client");
 const InterviewSession = require("../../src/models/InterviewSession");
@@ -159,6 +160,113 @@ describe("Interview evaluation consistency and completion rules", () => {
 
     assert.equal(getStatus(), 200);
     assert.deepEqual(getJson().finalReport, cachedReport);
+  });
+
+  it("falls back deterministically when AI evaluation fails and aligns answers by questionIndex", async () => {
+    aiServiceClient.evaluateSession = async () => {
+      throw new Error("Groq timeout");
+    };
+
+    const userId = new mongoose.Types.ObjectId();
+    const session = {
+      sessionId: "sess_fallback_1",
+      userId,
+      role: "Fullstack Engineer",
+      difficulty: "intermediate",
+      practiceMode: "complete",
+      selectedSections: [],
+      blueprint: { sections: [] },
+      status: "in_progress",
+      reportStatus: "not_started",
+      questions: [
+        { questionId: "q0", sectionId: "introduction", question: "Introduce yourself." },
+        { questionId: "q1", sectionId: "skills", question: "Explain React reconciliation." }
+      ],
+      answers: [
+        { questionIndex: 1, answer: "React diffs virtual DOM fiber trees before committing updates.", isSkipped: false },
+        { questionIndex: 0, answer: "skip", isSkipped: false }
+      ],
+      evaluations: [],
+      save: async function () { return this; }
+    };
+
+    const { res, getStatus, getJson } = createMockRes();
+    await finalizeSessionEvaluation(session, res);
+
+    assert.equal(getStatus(), 200);
+    const data = getJson();
+    assert.equal(data.finalReport.evaluations[0].score, 0);
+    assert.equal(data.finalReport.evaluations[1].score, 6.5);
+    assert.equal(session.status, "completed");
+  });
+
+  it("marks session evaluation_failed and returns 500 when persistence fails during finalization", async () => {
+    aiServiceClient.evaluateSession = async () => ({ evaluations: [] });
+    const userId = new mongoose.Types.ObjectId();
+    let saveAttempts = 0;
+    const session = {
+      sessionId: "sess_err_1",
+      userId,
+      role: "Backend Engineer",
+      difficulty: "beginner",
+      questions: [{ questionId: "q0", sectionId: "introduction", question: "Intro?" }],
+      answers: [{ questionIndex: 0, answer: "My background" }],
+      evaluations: [],
+      save: async function () {
+        saveAttempts += 1;
+        if (saveAttempts === 2) {
+          throw new Error("MongoDB write failure");
+        }
+        return this;
+      }
+    };
+
+    const { res, getStatus, getJson } = createMockRes();
+    await finalizeSessionEvaluation(session, res);
+
+    assert.equal(getStatus(), 500);
+    assert.equal(getJson().status, "evaluation_failed");
+    assert.equal(session.reportStatus, "failed");
+  });
+
+  it("getInterviewReport aligns transcript answers and evaluations by questionIndex and enforces 403", async () => {
+    const ownerId = new mongoose.Types.ObjectId();
+    const otherId = new mongoose.Types.ObjectId();
+    InterviewSession.findOne = async () => ({
+      sessionId: "sess_rep_1",
+      userId: ownerId,
+      role: "Backend Engineer",
+      difficulty: "intermediate",
+      mode: "role",
+      status: "completed",
+      questions: [
+        { question: "Q1", category: "Intro", format: "Open", difficulty: "intermediate" },
+        { question: "Q2", category: "Skills", format: "Scenario", difficulty: "intermediate" }
+      ],
+      answers: [
+        { questionIndex: 1, answer: "Answer for Q2", isSkipped: false },
+        { questionIndex: 0, answer: "Answer for Q1", isSkipped: false }
+      ],
+      evaluations: [
+        { questionIndex: 1, score: 9 },
+        { questionIndex: 0, score: 7 }
+      ],
+      finalReport: { finalScore: 8, categoryScores: {}, strengths: [], areasOfImprovement: [] },
+      totalQuestions: 2
+    });
+
+    const forbidden = createMockRes();
+    await getInterviewReport({ params: { sessionId: "sess_rep_1" }, user: { _id: otherId } }, forbidden.res, () => {});
+    assert.equal(forbidden.getStatus(), 403);
+
+    const allowed = createMockRes();
+    await getInterviewReport({ params: { sessionId: "sess_rep_1" }, user: { _id: ownerId } }, allowed.res, () => {});
+    assert.equal(allowed.getStatus(), 200);
+    const { transcript } = allowed.getJson().session;
+    assert.equal(transcript[0].answer, "Answer for Q1");
+    assert.equal(transcript[0].evaluation.score, 7);
+    assert.equal(transcript[1].answer, "Answer for Q2");
+    assert.equal(transcript[1].evaluation.score, 9);
   });
 });
 

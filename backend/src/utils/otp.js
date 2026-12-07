@@ -4,7 +4,12 @@ const crypto = require("crypto");
  * Returns the secret / pepper used for password reset hashing.
  */
 function getResetSecret() {
-  return process.env.PASSWORD_RESET_SECRET || process.env.JWT_SECRET || "prepnova_password_reset_default_secret_pepper";
+  const configured = process.env.PASSWORD_RESET_SECRET || process.env.JWT_SECRET;
+  if (configured) return configured;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("PASSWORD_RESET_SECRET or JWT_SECRET must be configured in production.");
+  }
+  return "prepbuddy_password_reset_default_secret_pepper";
 }
 
 /**

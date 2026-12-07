@@ -67,7 +67,7 @@ def test_chunker_noise_filtering():
             Experience(company="Acme Corp", role="Senior Engineer", description="Built FastAPI microservices and distributed queues.")
         ],
         projects=[
-            Project(name="PrepNova", description="AI Mock interview platform using ChromaDB and LangGraph.")
+            Project(name="PrepBuddy", description="AI Mock interview platform using ChromaDB and LangGraph.")
         ],
         skills=["Python", "FastAPI", "Docker", "PostgreSQL"]
     )

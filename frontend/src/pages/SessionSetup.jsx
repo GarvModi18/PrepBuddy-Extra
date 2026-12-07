@@ -31,7 +31,7 @@ export default function SessionSetup() {
   // Selected Sources State (Multi-selection allowed)
   const [sources, setSources] = useState(() => {
     try {
-      const savedSources = localStorage.getItem('prepnova_sources');
+      const savedSources = localStorage.getItem('prepbuddy_sources');
       if (savedSources) {
         const list = JSON.parse(savedSources);
         return {
@@ -53,7 +53,7 @@ export default function SessionSetup() {
   // Resume Input State (Initializes from saved user resume if available)
   const [resumeFile, setResumeFile] = useState(() => {
     try {
-      const savedDoc = localStorage.getItem('prepnova_resume_doc');
+      const savedDoc = localStorage.getItem('prepbuddy_resume_doc');
       if (savedDoc) {
         const doc = JSON.parse(savedDoc);
         const sizeStr = typeof doc.fileSize === 'number'
@@ -77,10 +77,10 @@ export default function SessionSetup() {
 
   // Job Description State (Text + PDF tabs)
   const [jdTab, setJdTab] = useState('text'); // 'text' | 'pdf'
-  const [jobDescription, setJobDescription] = useState(() => localStorage.getItem('prepnova_job_description') || '');
+  const [jobDescription, setJobDescription] = useState(() => localStorage.getItem('prepbuddy_job_description') || '');
   const [jdFile, setJdFile] = useState(() => {
     try {
-      const savedJd = localStorage.getItem('prepnova_jd_doc');
+      const savedJd = localStorage.getItem('prepbuddy_jd_doc');
       if (savedJd) {
         const doc = JSON.parse(savedJd);
         return {
@@ -99,7 +99,7 @@ export default function SessionSetup() {
 
   // Role State (never initialize with hardcoded Software Engineer)
   const [roleInput, setRoleInput] = useState(() => {
-    const saved = localStorage.getItem('prepnova_role');
+    const saved = localStorage.getItem('prepbuddy_role');
     if (saved && saved !== 'Software Engineer' && saved !== 'Candidate') return saved;
     if (user?.preferredRole && user.preferredRole !== 'Software Engineer') return user.preferredRole;
     if (user?.targetRole && user.targetRole !== 'Software Engineer') return user.targetRole;
@@ -128,9 +128,9 @@ export default function SessionSetup() {
             skills: latest.parsedData?.skills
           };
           setResumeFile(formattedResume);
-          localStorage.setItem('prepnova_resume_id', latest.documentId);
-          localStorage.setItem('prepnova_resume_doc', JSON.stringify(latest));
-          localStorage.setItem('prepnova_resume_name', latest.originalFilename);
+          localStorage.setItem('prepbuddy_resume_id', latest.documentId);
+          localStorage.setItem('prepbuddy_resume_doc', JSON.stringify(latest));
+          localStorage.setItem('prepbuddy_resume_name', latest.originalFilename);
 
           // Auto-enable Resume source card since user has an active resume stored
           setSources(prev => ({ ...prev, resume: true }));
@@ -245,9 +245,9 @@ export default function SessionSetup() {
         };
         setResumeFile(formattedResume);
 
-        localStorage.setItem('prepnova_resume_id', doc.documentId);
-        localStorage.setItem('prepnova_resume_name', file.name);
-        localStorage.setItem('prepnova_resume_doc', JSON.stringify(doc));
+        localStorage.setItem('prepbuddy_resume_id', doc.documentId);
+        localStorage.setItem('prepbuddy_resume_name', file.name);
+        localStorage.setItem('prepbuddy_resume_doc', JSON.stringify(doc));
 
         // Auto-enable Resume source card
         setSources(prev => ({ ...prev, resume: true }));
@@ -269,9 +269,9 @@ export default function SessionSetup() {
 
   const handleRemoveResume = () => {
     setResumeFile(null);
-    localStorage.removeItem('prepnova_resume_id');
-    localStorage.removeItem('prepnova_resume_doc');
-    localStorage.removeItem('prepnova_resume_name');
+    localStorage.removeItem('prepbuddy_resume_id');
+    localStorage.removeItem('prepbuddy_resume_doc');
+    localStorage.removeItem('prepbuddy_resume_name');
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -338,10 +338,10 @@ export default function SessionSetup() {
       });
 
       if (jdDoc.documentId) {
-        localStorage.setItem('prepnova_jd_id', jdDoc.documentId);
-        localStorage.setItem('prepnova_jd_doc', JSON.stringify(jdDoc));
+        localStorage.setItem('prepbuddy_jd_id', jdDoc.documentId);
+        localStorage.setItem('prepbuddy_jd_doc', JSON.stringify(jdDoc));
       }
-      localStorage.setItem('prepnova_jd_file_name', file.name);
+      localStorage.setItem('prepbuddy_jd_file_name', file.name);
 
       if (jdDoc.rawText) {
         setJobDescription(jdDoc.rawText);
@@ -360,7 +360,7 @@ export default function SessionSetup() {
         size: `${sizeInMb} MB`,
         uploadedAt: 'Uploaded'
       });
-      localStorage.setItem('prepnova_jd_file_name', file.name);
+      localStorage.setItem('prepbuddy_jd_file_name', file.name);
       setJdExtractSuccess(true);
     } finally {
       setTimeout(() => setJdUploadProgress(null), 400);
@@ -370,9 +370,9 @@ export default function SessionSetup() {
   const handleRemoveJdFile = () => {
     setJdFile(null);
     setJdExtractSuccess(false);
-    localStorage.removeItem('prepnova_jd_id');
-    localStorage.removeItem('prepnova_jd_doc');
-    localStorage.removeItem('prepnova_jd_file_name');
+    localStorage.removeItem('prepbuddy_jd_id');
+    localStorage.removeItem('prepbuddy_jd_doc');
+    localStorage.removeItem('prepbuddy_jd_file_name');
     if (jdFileInputRef.current) {
       jdFileInputRef.current.value = '';
     }
@@ -432,8 +432,8 @@ export default function SessionSetup() {
           const res = await uploadJdApi(jobDescription.trim());
           const doc = res.job_description || res.jd;
           if (doc?.documentId) {
-            localStorage.setItem('prepnova_jd_id', doc.documentId);
-            localStorage.setItem('prepnova_jd_doc', JSON.stringify(doc));
+            localStorage.setItem('prepbuddy_jd_id', doc.documentId);
+            localStorage.setItem('prepbuddy_jd_doc', JSON.stringify(doc));
           }
         } catch (e) { /* ignore */ }
       }
@@ -477,28 +477,28 @@ export default function SessionSetup() {
       effectiveRole = '';
     }
 
-    localStorage.setItem('prepnova_sources', JSON.stringify(activeSourcesList));
+    localStorage.setItem('prepbuddy_sources', JSON.stringify(activeSourcesList));
     if (effectiveRole) {
-      localStorage.setItem('prepnova_role', effectiveRole);
+      localStorage.setItem('prepbuddy_role', effectiveRole);
     } else {
-      localStorage.removeItem('prepnova_role');
+      localStorage.removeItem('prepbuddy_role');
     }
-    localStorage.setItem('prepnova_mode', sources.general ? 'general' : 'flexible');
-    localStorage.setItem('prepnova_session_mode', sessionMode);
+    localStorage.setItem('prepbuddy_mode', sources.general ? 'general' : 'flexible');
+    localStorage.setItem('prepbuddy_session_mode', sessionMode);
 
     // Maintain active document IDs
-    const activeResumeId = sources.resume ? (resumeFile?.documentId || localStorage.getItem('prepnova_resume_id') || '') : '';
-    const activeJdId = sources.jobDescription ? (jdFile?.documentId || localStorage.getItem('prepnova_jd_id') || '') : '';
+    const activeResumeId = sources.resume ? (resumeFile?.documentId || localStorage.getItem('prepbuddy_resume_id') || '') : '';
+    const activeJdId = sources.jobDescription ? (jdFile?.documentId || localStorage.getItem('prepbuddy_jd_id') || '') : '';
 
     if (resumeFile?.documentId) {
-      localStorage.setItem('prepnova_resume_id', resumeFile.documentId);
+      localStorage.setItem('prepbuddy_resume_id', resumeFile.documentId);
     }
     if (jdFile?.documentId) {
-      localStorage.setItem('prepnova_jd_id', jdFile.documentId);
+      localStorage.setItem('prepbuddy_jd_id', jdFile.documentId);
     }
 
     if (sources.jobDescription && jobDescription.trim()) {
-      localStorage.setItem('prepnova_job_description', jobDescription.trim());
+      localStorage.setItem('prepbuddy_job_description', jobDescription.trim());
     }
 
     // Navigate to Step 2: Customize Interview
@@ -567,7 +567,7 @@ export default function SessionSetup() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
-              Step 1 — Select Information Sources
+              Step 1 â€” Select Information Sources
             </h2>
             <span className="text-xs font-semibold text-[#2563EB] dark:text-[#38BDF8]">
               Multi-selection supported
@@ -732,7 +732,7 @@ export default function SessionSetup() {
         {!sources.general && (sources.resume || sources.jobDescription || sources.role) && (
           <div className="space-y-6 pt-2">
             <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
-              Step 2 — Provide Selected Details
+              Step 2 â€” Provide Selected Details
             </h2>
 
             {/* DYNAMIC FIELD: Resume Section */}
@@ -754,7 +754,7 @@ export default function SessionSetup() {
                         Resume Upload
                       </h3>
                       <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
-                        PDF files only (max 5MB) • Stored in Database & Vector Store
+                        PDF files only (max 5MB) â€¢ Stored in Database & Vector Store
                       </p>
                     </div>
                   </div>
@@ -813,10 +813,10 @@ export default function SessionSetup() {
                             </span>
                           </div>
                           <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
-                            {resumeFile.size} • {resumeFile.uploadedAt || 'Active'}
+                            {resumeFile.size} â€¢ {resumeFile.uploadedAt || 'Active'}
                             {resumeFile.detectedRole && (
                               <span className="ml-1.5 font-medium text-[#2563EB] dark:text-[#38BDF8]">
-                                • Target: {resumeFile.detectedRole}
+                                â€¢ Target: {resumeFile.detectedRole}
                               </span>
                             )}
                           </p>
@@ -873,7 +873,7 @@ export default function SessionSetup() {
                       <span className="text-[#2563EB] dark:text-[#38BDF8] underline underline-offset-2">browse</span>
                     </p>
                     <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">
-                      Supports PDF format only (max 5MB) • Automatically saved to database
+                      Supports PDF format only (max 5MB) â€¢ Automatically saved to database
                     </p>
                   </div>
                 )}
@@ -1016,7 +1016,7 @@ export default function SessionSetup() {
                                 </span>
                               </div>
                               <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
-                                📄 {jdFile.name} • {jdFile.size} • Parsed
+                                ðŸ“„ {jdFile.name} â€¢ {jdFile.size} â€¢ Parsed
                               </p>
                             </div>
                           </div>

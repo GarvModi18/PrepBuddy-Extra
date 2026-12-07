@@ -28,7 +28,7 @@ export default function RoleJobPage() {
   // Form State
   const [selectedRole, setSelectedRole] = useState(user?.targetRole || 'Frontend Developer');
   const [industry, setIndustry] = useState('Technology');
-  const [experienceLevel, setExperienceLevel] = useState('Mid-Level (3–5 years)');
+  const [experienceLevel, setExperienceLevel] = useState('Mid-Level (3â€“5 years)');
   const [jobDescription, setJobDescription] = useState('');
   const [jdFile, setJdFile] = useState(null);
   const [error, setError] = useState(null);
@@ -75,9 +75,9 @@ export default function RoleJobPage() {
   ];
 
   const experienceLevels = [
-    'Fresher / Entry (0–1 years)',
-    'Junior (1–3 years)',
-    'Mid-Level (3–5 years)',
+    'Fresher / Entry (0â€“1 years)',
+    'Junior (1â€“3 years)',
+    'Mid-Level (3â€“5 years)',
     'Senior (5+ years)',
     'Lead / Staff (8+ years)'
   ];
@@ -92,14 +92,14 @@ export default function RoleJobPage() {
     }
 
     // Persist configuration
-    localStorage.setItem('prepnova_role', selectedRole.trim());
-    localStorage.setItem('prepnova_industry', industry);
-    localStorage.setItem('prepnova_experience', experienceLevel);
+    localStorage.setItem('prepbuddy_role', selectedRole.trim());
+    localStorage.setItem('prepbuddy_industry', industry);
+    localStorage.setItem('prepbuddy_experience', experienceLevel);
     if (jobDescription.trim()) {
-      localStorage.setItem('prepnova_jd_text', jobDescription.trim());
+      localStorage.setItem('prepbuddy_jd_text', jobDescription.trim());
     }
 
-    const activeResumeId = localStorage.getItem('prepnova_resume_id');
+    const activeResumeId = localStorage.getItem('prepbuddy_resume_id');
     navigate('/customize', {
       state: {
         role: selectedRole.trim(),

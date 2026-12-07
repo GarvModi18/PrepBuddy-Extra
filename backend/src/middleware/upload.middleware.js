@@ -27,6 +27,28 @@ const uploadPdf = multer({
   }
 });
 
+/**
+ * Builds upload middleware that accepts a PDF under either the canonical
+ * 'file' field or a resource-specific alias field (e.g. 'resume' or 'jd').
+ */
+function createDocumentUploadMiddleware(altFieldName) {
+  const fields = [{ name: "file", maxCount: 1 }];
+  if (altFieldName && altFieldName !== "file") {
+    fields.push({ name: altFieldName, maxCount: 1 });
+  }
+
+  return (req, res, next) => {
+    uploadPdf.fields(fields)(req, res, (err) => {
+      if (err) return next(err);
+      if (!req.file && req.files) {
+        req.file = req.files.file?.[0] || (altFieldName ? req.files[altFieldName]?.[0] : null) || null;
+      }
+      return next();
+    });
+  };
+}
+
 module.exports = {
-  uploadPdf
+  uploadPdf,
+  createDocumentUploadMiddleware
 };

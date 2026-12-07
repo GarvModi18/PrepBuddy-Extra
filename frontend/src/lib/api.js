@@ -1,8 +1,13 @@
 /**
- * Centralized API & Authentication Client for PrepNova Frontend
+ * Centralized API & Authentication Client for PrepBuddy Frontend
  */
+import { STORAGE_KEYS } from "../constants/interview.js";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || window.PREPNOVA_API_BASE || "http://localhost:5000";
+const API_BASE_URL =
+  import.meta.env?.VITE_API_URL ||
+  globalThis.window?.PREPBUDDY_API_BASE ||
+  globalThis.window?.PREPNOVA_API_BASE ||
+  "http://localhost:5000";
 
 export const API_ENDPOINTS = {
   REGISTER: `${API_BASE_URL}/api/auth/register`,
@@ -22,6 +27,7 @@ export const API_ENDPOINTS = {
   INTERVIEW_FOLLOWUP: `${API_BASE_URL}/api/interview/followup`,
   INTERVIEW_SKIP: `${API_BASE_URL}/api/interview/skip`,
   INTERVIEW_ACTIVE: (sessionId) => `${API_BASE_URL}/api/interview/${encodeURIComponent(sessionId)}/active`,
+  INTERVIEW_END: (sessionId) => `${API_BASE_URL}/api/interview/${encodeURIComponent(sessionId)}`,
   INTERVIEW_HISTORY: `${API_BASE_URL}/api/interview/history`,
   INTERVIEW_ANALYTICS: `${API_BASE_URL}/api/interview/analytics`,
   INTERVIEW_REPORT: (sessionId) => `${API_BASE_URL}/api/interview/${encodeURIComponent(sessionId)}/report`,
@@ -41,7 +47,7 @@ export const API_ENDPOINTS = {
  * Retrieves the stored JWT token.
  */
 export function getStoredToken() {
-  return localStorage.getItem("prepNova_token");
+  return localStorage.getItem(STORAGE_KEYS.TOKEN) || localStorage.getItem("prepNova_token");
 }
 
 /**
@@ -49,7 +55,7 @@ export function getStoredToken() {
  */
 export function getStoredUser() {
   try {
-    const raw = localStorage.getItem("prepNova_user");
+    const raw = localStorage.getItem(STORAGE_KEYS.USER) || localStorage.getItem("prepNova_user");
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -61,10 +67,10 @@ export function getStoredUser() {
  */
 export function setAuthSession(token, user) {
   if (token) {
-    localStorage.setItem("prepNova_token", token);
+    localStorage.setItem(STORAGE_KEYS.TOKEN, token);
   }
   if (user) {
-    localStorage.setItem("prepNova_user", JSON.stringify(user));
+    localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
   }
 }
 
@@ -72,6 +78,8 @@ export function setAuthSession(token, user) {
  * Clears the stored authentication session.
  */
 export function clearAuthSession() {
+  localStorage.removeItem(STORAGE_KEYS.TOKEN);
+  localStorage.removeItem(STORAGE_KEYS.USER);
   localStorage.removeItem("prepNova_token");
   localStorage.removeItem("prepNova_user");
 }

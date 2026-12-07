@@ -105,14 +105,14 @@ export default function DashboardSidebar({ mobileOpen, setMobileOpen }) {
     <>
       {/* 1. DESKTOP SIDEBAR */}
       <aside className="hidden md:flex flex-col w-[260px] h-screen fixed left-0 top-0 bg-white dark:bg-[#0B132B] border-r border-slate-200/80 dark:border-slate-800 z-40 select-none overflow-hidden transition-colors duration-150">
-        {/* Top: PrepNova Logo */}
+        {/* Top: PrepBuddy Logo */}
         <div className="h-16 flex items-center px-6 border-b border-slate-200/80 dark:border-slate-800 shrink-0">
           <Link to="/" className="flex items-center gap-2.5 group">
             <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-base shadow-xs shrink-0 group-hover:bg-indigo-500 transition-colors">
               P
             </div>
             <div className="flex flex-col">
-              <span className="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">PrepNova</span>
+              <span className="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">PrepBuddy</span>
               <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500 mt-1">Interview Platform</span>
             </div>
           </Link>
@@ -168,7 +168,7 @@ export default function DashboardSidebar({ mobileOpen, setMobileOpen }) {
                   <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-base shadow-xs">
                     P
                   </div>
-                  <span className="text-base font-bold text-slate-900 dark:text-white tracking-tight">PrepNova</span>
+                  <span className="text-base font-bold text-slate-900 dark:text-white tracking-tight">PrepBuddy</span>
                 </Link>
                 <button
                   type="button"
@@ -183,7 +183,7 @@ export default function DashboardSidebar({ mobileOpen, setMobileOpen }) {
               {renderNavLinks(true)}
 
               <div className="p-4 border-t border-slate-200 dark:border-slate-800 mt-auto">
-                <p className="text-[11px] text-slate-400 text-center font-medium">PrepNova Candidate Studio</p>
+                <p className="text-[11px] text-slate-400 text-center font-medium">PrepBuddy Candidate Studio</p>
               </div>
             </motion.div>
           </div>

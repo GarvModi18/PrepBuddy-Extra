@@ -80,7 +80,7 @@ export default function LoginPage() {
               P
             </div>
             <div>
-              <span className="text-xl font-bold tracking-tight text-white">PrepNova</span>
+              <span className="text-xl font-bold tracking-tight text-white">PrepBuddy</span>
               <span className="block text-[11px] font-medium text-slate-400">Interview Intelligence</span>
             </div>
           </Link>
@@ -135,7 +135,7 @@ export default function LoginPage() {
               <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">
                 P
               </div>
-              <span className="text-xl font-bold tracking-tight">PrepNova</span>
+              <span className="text-xl font-bold tracking-tight">PrepBuddy</span>
             </Link>
           </div>
 
@@ -211,7 +211,7 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="input-field pr-10"
-                    placeholder="••••••••"
+                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                   />
                   <button
                     type="button"
@@ -245,7 +245,7 @@ export default function LoginPage() {
           </div>
 
           <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400 font-medium">
-            New to PrepNova?{' '}
+            New to PrepBuddy?{' '}
             <Link to="/signup" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
               Create an account
             </Link>

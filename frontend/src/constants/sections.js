@@ -1,5 +1,5 @@
 /**
- * PrepNova Section-Based Interview Practice Library
+ * PrepBuddy Section-Based Interview Practice Library
  * Comprehensive catalog of categorized technical and behavioral interview sections.
  */
 

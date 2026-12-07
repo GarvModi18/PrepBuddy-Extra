@@ -1,6 +1,6 @@
- # PrepNova AI Service
+ # PrepBuddy AI Service
 
-The **PrepNova AI Service** is a FastAPI-based microservice for the AI and RAG layer of **PrepNova — RAG-based Adaptive Mock Interview Platform**.
+The **PrepBuddy AI Service** is a FastAPI-based microservice for the AI and RAG layer of **PrepBuddy â€” RAG-based Adaptive Mock Interview Platform**.
 
 The service currently handles:
 
@@ -44,7 +44,7 @@ The remaining phases will build the role knowledge base, role validation, contex
 
 ## Overview
 
-PrepNova supports personalized mock interviews using different combinations of:
+PrepBuddy supports personalized mock interviews using different combinations of:
 
 - Candidate Resume
 - Job Description
@@ -57,29 +57,29 @@ The overall AI flow is:
 
 ```text
 Resume / JD Input
-       ↓
+       â†“
 Document Processing
-       ↓
+       â†“
 Structured LLM Extraction
-       ↓
+       â†“
 Normalization
-       ↓
+       â†“
 Document / Chunk Creation
-       ↓
+       â†“
 Embeddings
-       ↓
+       â†“
 ChromaDB
-       ↓
+       â†“
 Similarity Retrieval
-       ↓
+       â†“
 Context Planning
-       ↓
+       â†“
 Question Generation
-       ↓
+       â†“
 Answer Evaluation
-       ↓
+       â†“
 Adaptive Interview
-       ↓
+       â†“
 Final Report
 ```
 
@@ -89,7 +89,7 @@ Not every interview mode requires vector similarity. The system uses retrieval w
 
 # Current Implementation
 
-## Phase 1 — Document Ingestion and Structured Extraction
+## Phase 1 â€” Document Ingestion and Structured Extraction
 
 ### Resume Processing
 
@@ -119,13 +119,13 @@ JDs can currently be provided in two ways:
 
 ```text
 JD PDF
-   ↓
+   â†“
 PyMuPDF
-   ↓
+   â†“
 OCR fallback if required
-   ↓
+   â†“
 Cleaning
-   ↓
+   â†“
 Structured LLM extraction
 ```
 
@@ -133,9 +133,9 @@ or:
 
 ```text
 JD Plain Text
-   ↓
+   â†“
 Cleaning
-   ↓
+   â†“
 Structured LLM extraction
 ```
 
@@ -153,7 +153,7 @@ The result is a structured `JobDescription` object containing:
 
 ---
 
-## Phase 2 — RAG Foundation
+## Phase 2 â€” RAG Foundation
 
 Phase 2 is currently implemented.
 
@@ -163,15 +163,15 @@ The goal of this phase was to convert structured Resume/JD data into searchable 
 
 ```text
 Resume / JD JSON
-       ↓
+       â†“
 Normalization
-       ↓
+       â†“
 InterviewDocument creation
-       ↓
+       â†“
 Embedding generation
-       ↓
+       â†“
 ChromaDB
-       ↓
+       â†“
 User/document-filtered similarity search
 ```
 
@@ -275,7 +275,7 @@ flowchart TD
 
     NODE["Node / Express Backend"]
 
-    AI["PrepNova AI Service<br/>FastAPI"]
+    AI["PrepBuddy AI Service<br/>FastAPI"]
 
     RESUME["Resume PDF"]
     JDPDF["JD PDF"]
@@ -330,65 +330,65 @@ The Node/Express backend remains responsible for authentication and authorizatio
 
 ```text
 AIService/
-│
-├── app/
-│   ├── api/
-│   │   └── routes/
-│   │       ├── jd.py
-│   │       └── resume.py
-│   │
-│   ├── core/
-│   │   └── config.py
-│   │
-│   ├── schemas/
-│   │   ├── document.py
-│   │   ├── jd.py
-│   │   └── resume.py
-│   │
-│   └── services/
-│       ├── document/
-│       │   ├── cleaner.py
-│       │   ├── ocr.py
-│       │   └── pdf_parser.py
-│       │
-│       ├── extraction/
-│       │   ├── jd_extractor.py
-│       │   └── resume_extractor.py
-│       │
-│       ├── processing/
-│       │   ├── normalizer.py
-│       │   └── chunker.py
-│       │
-│       ├── embeddings/
-│       │   └── service.py
-│       │
-│       ├── vectorstore/
-│       │   ├── chroma_store.py
-│       │   └── retrieval.py
-│       │
-│       └── llm/
-│           └── client.py
-│
-├── scripts/
-│   └── test_rag.py
-│
-├── data/
-│   └── chroma/
-│
-├── uploads/
-│
-├── .env
-├── .env.example
-├── requirements.txt
-├── main.py
-└── README.md
+â”‚
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ api/
+â”‚   â”‚   â””â”€â”€ routes/
+â”‚   â”‚       â”œâ”€â”€ jd.py
+â”‚   â”‚       â””â”€â”€ resume.py
+â”‚   â”‚
+â”‚   â”œâ”€â”€ core/
+â”‚   â”‚   â””â”€â”€ config.py
+â”‚   â”‚
+â”‚   â”œâ”€â”€ schemas/
+â”‚   â”‚   â”œâ”€â”€ document.py
+â”‚   â”‚   â”œâ”€â”€ jd.py
+â”‚   â”‚   â””â”€â”€ resume.py
+â”‚   â”‚
+â”‚   â””â”€â”€ services/
+â”‚       â”œâ”€â”€ document/
+â”‚       â”‚   â”œâ”€â”€ cleaner.py
+â”‚       â”‚   â”œâ”€â”€ ocr.py
+â”‚       â”‚   â””â”€â”€ pdf_parser.py
+â”‚       â”‚
+â”‚       â”œâ”€â”€ extraction/
+â”‚       â”‚   â”œâ”€â”€ jd_extractor.py
+â”‚       â”‚   â””â”€â”€ resume_extractor.py
+â”‚       â”‚
+â”‚       â”œâ”€â”€ processing/
+â”‚       â”‚   â”œâ”€â”€ normalizer.py
+â”‚       â”‚   â””â”€â”€ chunker.py
+â”‚       â”‚
+â”‚       â”œâ”€â”€ embeddings/
+â”‚       â”‚   â””â”€â”€ service.py
+â”‚       â”‚
+â”‚       â”œâ”€â”€ vectorstore/
+â”‚       â”‚   â”œâ”€â”€ chroma_store.py
+â”‚       â”‚   â””â”€â”€ retrieval.py
+â”‚       â”‚
+â”‚       â””â”€â”€ llm/
+â”‚           â””â”€â”€ client.py
+â”‚
+â”œâ”€â”€ scripts/
+â”‚   â””â”€â”€ test_rag.py
+â”‚
+â”œâ”€â”€ data/
+â”‚   â””â”€â”€ chroma/
+â”‚
+â”œâ”€â”€ uploads/
+â”‚
+â”œâ”€â”€ .env
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ main.py
+â””â”€â”€ README.md
 ```
 
 ---
 
 # RAG and Vector Similarity Strategy
 
-Vector similarity is **not used for every operation** in PrepNova.
+Vector similarity is **not used for every operation** in PrepBuddy.
 
 The main rule is:
 
@@ -413,11 +413,11 @@ Vector similarity is not the same as document extraction.
 
 ```text
 PDF / Text
-   ↓
+   â†“
 PDF parser / OCR
-   ↓
+   â†“
 LLM extraction
-   ↓
+   â†“
 Structured Resume / JD
 ```
 
@@ -427,13 +427,13 @@ Vector retrieval happens later:
 
 ```text
 Structured / Knowledge Documents
-   ↓
+   â†“
 Embeddings
-   ↓
+   â†“
 Vector Store
-   ↓
+   â†“
 Similarity Search
-   ↓
+   â†“
 Relevant Context
 ```
 
@@ -443,7 +443,7 @@ For explicit skill matching, deterministic matching can also be used. For exampl
 
 # Interview Context Modes
 
-PrepNova supports the following logical input combinations.
+PrepBuddy supports the following logical input combinations.
 
 | # | Resume | JD | Role | Context |
 |---|---|---|---|---|
@@ -454,7 +454,7 @@ PrepNova supports the following logical input combinations.
 | 5 | No | No | Yes | Role |
 | 6 | No | Yes | Yes | JD + Role |
 | 7 | Yes | Yes | Yes | Resume + JD + Role |
-| 8 | No | No | No | Invalid — interview cannot start |
+| 8 | No | No | No | Invalid â€” interview cannot start |
 
 The future **Context Planner** will centralize this decision instead of allowing individual components to independently decide which context to use.
 
@@ -470,25 +470,25 @@ Example structure:
 
 ```text
 role_knowledge/
-│
-├── ai_engineer/
-│   ├── python.md
-│   ├── machine_learning.md
-│   ├── llm.md
-│   ├── rag.md
-│   ├── agents.md
-│   └── system_design.md
-│
-├── backend_engineer/
-│   ├── python.md
-│   ├── databases.md
-│   ├── api.md
-│   └── system_design.md
-│
-└── data_engineer/
-    ├── sql.md
-    ├── spark.md
-    └── data_pipeline.md
+â”‚
+â”œâ”€â”€ ai_engineer/
+â”‚   â”œâ”€â”€ python.md
+â”‚   â”œâ”€â”€ machine_learning.md
+â”‚   â”œâ”€â”€ llm.md
+â”‚   â”œâ”€â”€ rag.md
+â”‚   â”œâ”€â”€ agents.md
+â”‚   â””â”€â”€ system_design.md
+â”‚
+â”œâ”€â”€ backend_engineer/
+â”‚   â”œâ”€â”€ python.md
+â”‚   â”œâ”€â”€ databases.md
+â”‚   â”œâ”€â”€ api.md
+â”‚   â””â”€â”€ system_design.md
+â”‚
+â””â”€â”€ data_engineer/
+    â”œâ”€â”€ sql.md
+    â”œâ”€â”€ spark.md
+    â””â”€â”€ data_pipeline.md
 ```
 
 These files will be chunked and embedded using the same embedding service already built in Phase 2.
@@ -510,17 +510,17 @@ Instead:
 
 ```text
 User selects "AI Engineer"
-          ↓
+          â†“
 Role Knowledge Base
-          ↓
+          â†“
 Filter by role = "AI Engineer"
-          ↓
+          â†“
 Semantic similarity retrieval
-          ↓
+          â†“
 Relevant topics / chunks
-          ↓
+          â†“
 Interview Context
-          ↓
+          â†“
 Question Generation
 ```
 
@@ -530,19 +530,19 @@ For example, if the question-generation system needs information about RAG:
 Query:
 "Generate an intermediate RAG interview question"
 
-        ↓
+        â†“
 
 Role = AI Engineer
 
-        ↓
+        â†“
 
 Retrieve relevant AI Engineer KB chunks
 
-        ↓
+        â†“
 
 RAG / Retrieval / Vector DB / Evaluation content
 
-        ↓
+        â†“
 
 Question Generator
 ```
@@ -730,25 +730,25 @@ and returns structured Job Description data.
 
 ```text
 Resume PDF
-   ↓
+   â†“
 File Validation
-   ↓
+   â†“
 PyMuPDF
-   ↓
+   â†“
 Readable Text?
-   ├── Yes → Cleaning
-   └── No  → Tesseract OCR → Cleaning
-                         ↓
+   â”œâ”€â”€ Yes â†’ Cleaning
+   â””â”€â”€ No  â†’ Tesseract OCR â†’ Cleaning
+                         â†“
                   ChatGroq
-                         ↓
+                         â†“
                  Resume Schema
-                         ↓
+                         â†“
                     Normalizer
-                         ↓
+                         â†“
                 InterviewDocuments
-                         ↓
+                         â†“
                     Embeddings
-                         ↓
+                         â†“
                     ChromaDB
 ```
 
@@ -756,23 +756,23 @@ Readable Text?
 
 ```text
 JD PDF / JD Text
-       ↓
+       â†“
 PDF Parsing if required
-       ↓
+       â†“
 OCR fallback if required
-       ↓
+       â†“
 Text Cleaning
-       ↓
+       â†“
 ChatGroq
-       ↓
+       â†“
 JobDescription Schema
-       ↓
+       â†“
 Normalizer
-       ↓
+       â†“
 InterviewDocuments
-       ↓
+       â†“
 Embeddings
-       ↓
+       â†“
 ChromaDB
 ```
 
@@ -782,7 +782,7 @@ ChromaDB
 
 The AI service is being developed incrementally. The first two phases are already implemented.
 
-## Phase 1 — Document Intelligence
+## Phase 1 â€” Document Intelligence
 **Status: Implemented**
 
 Build the document ingestion and structured extraction foundation.
@@ -801,7 +801,7 @@ Build the document ingestion and structured extraction foundation.
 
 ---
 
-## Phase 2 — RAG Foundation
+## Phase 2 â€” RAG Foundation
 **Status: Implemented**
 
 Build reusable semantic storage and retrieval.
@@ -821,7 +821,7 @@ This phase provides the vector infrastructure required by the later role and int
 
 ---
 
-## Phase 3 — Role Knowledge Base & Role Retrieval
+## Phase 3 â€” Role Knowledge Base & Role Retrieval
 **Status: Planned**
 
 Build a curated global knowledge base for interview roles.
@@ -840,19 +840,19 @@ Main flow:
 
 ```text
 Selected Role
-     ↓
+     â†“
 Role Knowledge Base
-     ↓
+     â†“
 Role Filter
-     ↓
+     â†“
 Semantic Retrieval
-     ↓
+     â†“
 Relevant Role Context
 ```
 
 ---
 
-## Phase 4 — Role Validation
+## Phase 4 â€” Role Validation
 **Status: Planned**
 
 Validate whether a selected role is consistent with the provided Resume and/or JD.
@@ -861,19 +861,19 @@ Examples:
 
 ```text
 Resume + Role
-        ↓
+        â†“
 Does Resume match selected Role?
 ```
 
 ```text
 JD + Role
-        ↓
+        â†“
 Does JD match selected Role?
 ```
 
 ```text
 Resume + JD + Role
-        ↓
+        â†“
 Evaluate role consistency with provided context
 ```
 
@@ -881,7 +881,7 @@ If the selected role is not compatible with the provided context, the system can
 
 ---
 
-## Phase 5 — Context Planner
+## Phase 5 â€” Context Planner
 **Status: Planned**
 
 Create one central component responsible for deciding which sources should be used for an interview.
@@ -890,39 +890,39 @@ Example decisions:
 
 ```text
 Resume only
-    → Resume context
+    â†’ Resume context
 ```
 
 ```text
 Role only
-    → Role Knowledge Base retrieval
+    â†’ Role Knowledge Base retrieval
 ```
 
 ```text
 Resume + JD
-    → Resume + JD context
+    â†’ Resume + JD context
 ```
 
 ```text
 Resume + Role
-    → Resume + Role Knowledge Base
+    â†’ Resume + Role Knowledge Base
 ```
 
 ```text
 JD + Role
-    → JD + Role Knowledge Base
+    â†’ JD + Role Knowledge Base
 ```
 
 ```text
 Resume + JD + Role
-    → Resume + JD + Role Knowledge Base
+    â†’ Resume + JD + Role Knowledge Base
 ```
 
 This prevents context-selection logic from being duplicated across multiple services.
 
 ---
 
-## Phase 6 — Question Generation & Interview Session
+## Phase 6 â€” Question Generation & Interview Session
 **Status: Planned**
 
 Build the actual mock interview engine.
@@ -946,7 +946,7 @@ The question generator will receive grounded context from the Context Planner ra
 
 ---
 
-## Phase 7 — Answer Evaluation & Adaptive Difficulty
+## Phase 7 â€” Answer Evaluation & Adaptive Difficulty
 **Status: Planned**
 
 Evaluate candidate answers and adapt the next question.
@@ -963,19 +963,19 @@ Different answer types can use different evaluation methods:
 
 ```text
 MCQ
-→ Exact answer matching
+â†’ Exact answer matching
 
 Short Answer
-→ Semantic similarity + keyword checks
+â†’ Semantic similarity + keyword checks
 
 Scenario / Subjective
-→ LLM-based evaluation
+â†’ LLM-based evaluation
 
 Coding / Debugging
-→ Test cases + LLM review
+â†’ Test cases + LLM review
 
 Behavioral
-→ STAR-based evaluation
+â†’ STAR-based evaluation
 ```
 
 ### Adaptive Difficulty
@@ -986,18 +986,18 @@ Planned rule:
 
 ```text
 Score >= 8
-    → Increase difficulty
+    â†’ Increase difficulty
 
 Score <= 4
-    → Decrease difficulty
+    â†’ Decrease difficulty
 
-Score 5–7
-    → Keep difficulty similar
+Score 5â€“7
+    â†’ Keep difficulty similar
 ```
 
 ---
 
-## Phase 8 — Reports, History & Production Readiness
+## Phase 8 â€” Reports, History & Production Readiness
 **Status: Planned**
 
 Complete the end-to-end interview experience.
@@ -1050,19 +1050,19 @@ The intended flow is:
 
 ```text
 React
-  ↓
+  â†“
 JWT
-  ↓
+  â†“
 Node / Express
-  ↓
+  â†“
 Authenticate user
-  ↓
+  â†“
 Derive trusted user_id
-  ↓
+  â†“
 Verify document ownership
-  ↓
+  â†“
 Call AI Service
-  ↓
+  â†“
 AI retrieval filtered by user_id/document_id
 ```
 
@@ -1217,14 +1217,14 @@ As the roadmap progresses, new responsibilities should remain modular rather tha
 ## Current Status
 
 ```text
-Phase 1  Document Intelligence              ✅ Implemented
-Phase 2  RAG Foundation                    ✅ Implemented
-Phase 3  Role Knowledge Base               🔜 Planned
-Phase 4  Role Validation                   🔜 Planned
-Phase 5  Context Planner                   🔜 Planned
-Phase 6  Question Generation & Interview   🔜 Planned
-Phase 7  Evaluation & Adaptive Difficulty  🔜 Planned
-Phase 8  Reports & Production Readiness    🔜 Planned
+Phase 1  Document Intelligence              âœ… Implemented
+Phase 2  RAG Foundation                    âœ… Implemented
+Phase 3  Role Knowledge Base               ðŸ”œ Planned
+Phase 4  Role Validation                   ðŸ”œ Planned
+Phase 5  Context Planner                   ðŸ”œ Planned
+Phase 6  Question Generation & Interview   ðŸ”œ Planned
+Phase 7  Evaluation & Adaptive Difficulty  ðŸ”œ Planned
+Phase 8  Reports & Production Readiness    ðŸ”œ Planned
 ```
 
 The current implementation therefore provides the **document-processing and reusable RAG foundation**, while the remaining phases build the actual adaptive mock-interview intelligence on top of it.

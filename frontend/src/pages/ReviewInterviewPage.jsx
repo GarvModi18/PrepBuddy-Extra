@@ -38,24 +38,24 @@ export default function ReviewInterviewPage() {
   const [selectedClarificationRole, setSelectedClarificationRole] = useState(null);
 
   // Retrieve configured state
-  const mode = location.state?.mode || localStorage.getItem('prepnova_session_mode') || null;
+  const mode = location.state?.mode || localStorage.getItem('prepbuddy_session_mode') || null;
   const roleRequiredModes = ['role', 'resume_role', 'role_jd', 'resume_jd_role'];
   const isRoleMode = roleRequiredModes.includes(mode);
-  const initialRole = isRoleMode ? (location.state?.role || localStorage.getItem('prepnova_role') || '') : '';
-  const difficulty = location.state?.difficulty || localStorage.getItem('prepnova_difficulty') || 'intermediate';
-  const questionCount = location.state?.questionCount || localStorage.getItem('prepnova_question_count') || '6';
-  const interviewMode = location.state?.interviewMode || localStorage.getItem('prepnova_mode') || 'Text';
-  const selectedSkills = location.state?.selectedSkills || JSON.parse(localStorage.getItem('prepnova_skills') || '[]');
-  const practiceMode = location.state?.practiceMode || localStorage.getItem('prepnova_practice_mode') || 'complete';
-  const selectedSections = location.state?.selectedSections || JSON.parse(localStorage.getItem('prepnova_selected_sections') || '[]');
+  const initialRole = isRoleMode ? (location.state?.role || localStorage.getItem('prepbuddy_role') || '') : '';
+  const difficulty = location.state?.difficulty || localStorage.getItem('prepbuddy_difficulty') || 'intermediate';
+  const questionCount = location.state?.questionCount || localStorage.getItem('prepbuddy_question_count') || '6';
+  const interviewMode = location.state?.interviewMode || localStorage.getItem('prepbuddy_mode') || 'Text';
+  const selectedSkills = location.state?.selectedSkills || JSON.parse(localStorage.getItem('prepbuddy_skills') || '[]');
+  const practiceMode = location.state?.practiceMode || localStorage.getItem('prepbuddy_practice_mode') || 'complete';
+  const selectedSections = location.state?.selectedSections || JSON.parse(localStorage.getItem('prepbuddy_selected_sections') || '[]');
 
   const resumePermittedModes = ['resume', 'resume_jd', 'resume_role', 'resume_jd_role'];
   const jdPermittedModes = ['jd', 'resume_jd', 'role_jd', 'resume_jd_role'];
   const resumeId = resumePermittedModes.includes(mode)
-    ? (location.state?.resumeId || localStorage.getItem('prepnova_resume_id') || null)
+    ? (location.state?.resumeId || localStorage.getItem('prepbuddy_resume_id') || null)
     : null;
   const jdId = jdPermittedModes.includes(mode)
-    ? (location.state?.jdId || localStorage.getItem('prepnova_jd_id') || null)
+    ? (location.state?.jdId || localStorage.getItem('prepbuddy_jd_id') || null)
     : null;
 
   // Active target role (allowing candidate to override if clarification was prompted)
@@ -99,7 +99,7 @@ export default function ReviewInterviewPage() {
     const roleToUse = effectiveRole || (isRoleMode ? initialRole : (initialRole || undefined));
 
     try {
-      const token = localStorage.getItem('prepNova_token');
+      const token = localStorage.getItem('prepbuddy_token');
       const response = await fetch('http://localhost:5000/api/interview/start', {
         method: 'POST',
         headers: {
@@ -124,7 +124,7 @@ export default function ReviewInterviewPage() {
       if (response.ok) {
         const data = await response.json();
         if (data.sessionId) {
-          localStorage.setItem('prepnova_session_id', data.sessionId);
+          localStorage.setItem('prepbuddy_session_id', data.sessionId);
         }
         navigate(`/interview/${data.sessionId || 'session'}`, {
           state: {
@@ -168,7 +168,7 @@ export default function ReviewInterviewPage() {
         return (
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            Ready • Strong Alignment
+            Ready â€¢ Strong Alignment
           </span>
         );
       case 'READY_WITH_WARNINGS':
@@ -228,7 +228,7 @@ export default function ReviewInterviewPage() {
         {/* Main Review Card */}
         <div className="panel-card space-y-6">
           <div>
-            <span className="badge-primary mb-2">Step 3 of 3 • Final Verification</span>
+            <span className="badge-primary mb-2">Step 3 of 3 â€¢ Final Verification</span>
             <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
               Ready to Launch Your Mock Interview
             </h2>
@@ -299,7 +299,7 @@ export default function ReviewInterviewPage() {
               <div className="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/40">
                 <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block">Connected Resume</span>
                 <span className="text-sm font-bold text-slate-900 dark:text-slate-100 mt-1 block truncate">
-                  {location.state?.resumeDoc?.name || localStorage.getItem('prepnova_resume_name') || 'Saved Resume'}
+                  {location.state?.resumeDoc?.name || localStorage.getItem('prepbuddy_resume_name') || 'Saved Resume'}
                 </span>
               </div>
             )}
@@ -489,7 +489,7 @@ export default function ReviewInterviewPage() {
               </div>
             )}
 
-            {/* Critical Missing Requirements Banner (PDF §9) */}
+            {/* Critical Missing Requirements Banner (PDF Â§9) */}
             {fitData?.critical_missing_requirements?.length > 0 && (
               <div className="p-4 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 space-y-2">
                 <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200 text-xs font-bold uppercase tracking-wider">

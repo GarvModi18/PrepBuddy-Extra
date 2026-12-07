@@ -1,7 +1,12 @@
+const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 
 const getJwtSecret = () => {
-  return process.env.JWT_SECRET || "prepnova_jwt_default_secret_key_development_only";
+  if (process.env.JWT_SECRET) return process.env.JWT_SECRET;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("JWT_SECRET environment variable must be configured in production.");
+  }
+  return "prepbuddy_jwt_default_secret_key_development_only";
 };
 
 const getJwtExpiresIn = () => {
@@ -17,7 +22,8 @@ const getJwtExpiresIn = () => {
 function generateToken(payload, expiresIn = null) {
   const secret = getJwtSecret();
   const options = {
-    expiresIn: expiresIn || getJwtExpiresIn()
+    expiresIn: expiresIn || getJwtExpiresIn(),
+    jwtid: crypto.randomUUID()
   };
 
   return jwt.sign(payload, secret, options);

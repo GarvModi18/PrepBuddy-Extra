@@ -177,6 +177,7 @@ describe("Dynamic Counts & Section Transitions Integration Tests", () => {
     if (mongoose.connection.readyState === 1) {
       await User.deleteMany({ email: /@dynatest\.prepnova\.com$/i });
       await InterviewSession.deleteMany({ userId });
+      await mongoose.disconnect();
     }
     await new Promise((resolve) => server.close(resolve));
   });

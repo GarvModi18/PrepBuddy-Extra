@@ -104,12 +104,6 @@ describe("Comprehensive Edge-Case & 7-Combination Backend Integration Tests", ()
     user2Id = u2.data.user ? (u2.data.user.id || u2.data.user._id) : null;
   });
 
-  after(async () => {
-    if (server) {
-      await new Promise((resolve) => server.close(resolve));
-    }
-  });
-
   it("POST /api/interview/validate handles Combination 3: Role only", async () => {
     const res = await request("/api/interview/validate", {
       method: "POST",

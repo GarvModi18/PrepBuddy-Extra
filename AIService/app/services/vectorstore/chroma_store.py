@@ -43,21 +43,21 @@ class ChromaStore:
         # 1. Three Dedicated Logical Collections
         self.resume_collection = self.client.get_or_create_collection(
             name="prepnova_resumes",
-            metadata={"description": "PrepNova candidate resume chunks and vectors"}
+            metadata={"description": "PrepBuddy candidate resume chunks and vectors"}
         )
         self.jd_collection = self.client.get_or_create_collection(
             name="prepnova_jds",
-            metadata={"description": "PrepNova job description chunks and vectors"}
+            metadata={"description": "PrepBuddy job description chunks and vectors"}
         )
         self.role_collection = self.client.get_or_create_collection(
             name="prepnova_role_kb",
-            metadata={"description": "PrepNova global curated role knowledge base"}
+            metadata={"description": "PrepBuddy global curated role knowledge base"}
         )
 
         # Legacy / Backward-compatibility alias
         self.legacy_collection = self.client.get_or_create_collection(
             name=collection_name,
-            metadata={"description": "PrepNova searchable documents (legacy)"}
+            metadata={"description": "PrepBuddy searchable documents (legacy)"}
         )
         self.collection = self.resume_collection
 

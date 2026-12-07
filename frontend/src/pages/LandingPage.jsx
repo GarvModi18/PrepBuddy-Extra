@@ -22,8 +22,8 @@ import workspaceHero from '../assets/workspace-hero.jpg';
 export default function LandingPage() {
   const [showDemoModal, setShowDemoModal] = useState(false);
 
-  // 1. Why PrepNova - 4 Equal Feature Cards (2x2 Grid)
-  const whyPrepNovaFeatures = [
+  // 1. Why PrepBuddy - 4 Equal Feature Cards (2x2 Grid)
+  const whyPrepBuddyFeatures = [
     {
       icon: Radio,
       title: 'AI Voice Interview',
@@ -184,14 +184,14 @@ export default function LandingPage() {
       </section>
 
       {/* ======================================================== */}
-      {/* 2. WHY PREPNOVA (Replaces Campus Card - 4 Feature Cards)  */}
+      {/* 2. WHY PREPBUDDY (Replaces Campus Card - 4 Feature Cards) */}
       {/* ======================================================== */}
-      <section id="why-prepnova" className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-22 border-t border-[#E2E8F0] dark:border-white/10 scroll-mt-20">
+      <section id="why-prepbuddy" className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-22 border-t border-[#E2E8F0] dark:border-white/10 scroll-mt-20">
         
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-[#38BDF8] text-xs font-bold uppercase tracking-wider mb-3 border border-blue-100 dark:border-blue-900/40">
-            Why PrepNova
+            Why PrepBuddy
           </span>
           <h2 className="text-3xl lg:text-[36px] font-bold text-[#0F172A] dark:text-white tracking-tight mb-3">
             Engineered for modern interview success
@@ -203,7 +203,7 @@ export default function LandingPage() {
 
         {/* 2x2 Feature Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {whyPrepNovaFeatures.map((card, idx) => {
+          {whyPrepBuddyFeatures.map((card, idx) => {
             const Icon = card.icon;
             return (
               <div 
@@ -347,7 +347,7 @@ export default function LandingPage() {
                   <Play className="w-5 h-5 fill-current" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-[#0F172A] dark:text-white">PrepNova Product Walkthrough</h3>
+                  <h3 className="text-xl font-bold text-[#0F172A] dark:text-white">PrepBuddy Product Walkthrough</h3>
                   <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">Simulating a real technical interview session</p>
                 </div>
               </div>

@@ -43,6 +43,21 @@ class LazyChromaProxy:
 chroma_store = LazyChromaProxy()
 
 
+def _format_search_results(raw_results: dict) -> list[SearchResultItem]:
+    items: list[SearchResultItem] = []
+    if not (raw_results and "documents" in raw_results and raw_results["documents"]):
+        return items
+    docs = raw_results["documents"][0] if raw_results["documents"] else []
+    metas = raw_results.get("metadatas", [[]])[0] if raw_results.get("metadatas") else []
+    dists = raw_results.get("distances", [[]])[0] if raw_results.get("distances") else []
+
+    for i, doc in enumerate(docs):
+        meta = metas[i] if i < len(metas) else {}
+        dist = dists[i] if i < len(dists) else None
+        items.append(SearchResultItem(content=doc, metadata=meta, distance=dist))
+    return items
+
+
 @router.post("/search/user", response_model=SearchResponse, dependencies=[Depends(verify_ai_service_key)])
 async def search_user_documents(request: UserSearchRequest):
     """
@@ -62,22 +77,7 @@ async def search_user_documents(request: UserSearchRequest):
             document_id=request.document_id,
             top_k=request.top_k,
         )
-
-        items = []
-        if raw_results and "documents" in raw_results and raw_results["documents"]:
-            docs = raw_results["documents"][0] if raw_results["documents"] else []
-            metas = raw_results.get("metadatas", [[]])[0] if raw_results.get("metadatas") else []
-            dists = raw_results.get("distances", [[]])[0] if raw_results.get("distances") else []
-
-            for i, doc in enumerate(docs):
-                meta = metas[i] if i < len(metas) else {}
-                dist = dists[i] if i < len(dists) else None
-                items.append(SearchResultItem(
-                    content=doc,
-                    metadata=meta,
-                    distance=dist
-                ))
-
+        items = _format_search_results(raw_results)
         return SearchResponse(
             success=True,
             query=request.query,
@@ -108,22 +108,7 @@ async def search_role_knowledge(request: RoleSearchRequest):
             role=request.role,
             top_k=request.top_k,
         )
-
-        items = []
-        if raw_results and "documents" in raw_results and raw_results["documents"]:
-            docs = raw_results["documents"][0] if raw_results["documents"] else []
-            metas = raw_results.get("metadatas", [[]])[0] if raw_results.get("metadatas") else []
-            dists = raw_results.get("distances", [[]])[0] if raw_results.get("distances") else []
-
-            for i, doc in enumerate(docs):
-                meta = metas[i] if i < len(metas) else {}
-                dist = dists[i] if i < len(dists) else None
-                items.append(SearchResultItem(
-                    content=doc,
-                    metadata=meta,
-                    distance=dist
-                ))
-
+        items = _format_search_results(raw_results)
         return SearchResponse(
             success=True,
             query=request.query,

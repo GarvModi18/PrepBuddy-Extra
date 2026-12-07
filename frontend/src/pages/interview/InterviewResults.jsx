@@ -22,12 +22,12 @@ export default function InterviewResults() {
   const location = useLocation();
 
   const stateData = location.state || {};
-  const role = stateData.role || localStorage.getItem('prepnova_role') || 'Frontend Developer';
-  const difficulty = stateData.difficulty || localStorage.getItem('prepnova_difficulty') || 'Medium';
+  const role = stateData.role || localStorage.getItem('prepbuddy_role') || 'Frontend Developer';
+  const difficulty = stateData.difficulty || localStorage.getItem('prepbuddy_difficulty') || 'Medium';
   const format = stateData.format || 'Voice';
   const totalQuestions = stateData.totalQuestions || 6;
   const rawAnswers = stateData.answers || {};
-  const practiceMode = stateData.practiceMode || localStorage.getItem('prepnova_practice_mode') || 'complete';
+  const practiceMode = stateData.practiceMode || localStorage.getItem('prepbuddy_practice_mode') || 'complete';
   const selectedSections = stateData.selectedSections || [];
   const sectionWiseEvaluations = stateData.sectionWiseEvaluations || null;
 
@@ -81,7 +81,7 @@ export default function InterviewResults() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `prepnova_${role.toLowerCase().replace(/\s+/g, '_')}_interview_report.json`;
+    link.download = `prepbuddy_${role.toLowerCase().replace(/\s+/g, '_')}_interview_report.json`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -100,7 +100,7 @@ export default function InterviewResults() {
                 AI Evaluation Complete
               </span>
               <span className="text-[12px] text-[#64748B] dark:text-[#94A3B8]">
-                {format === 'voice' ? '🎙 Voice Session' : '💬 Text Assessment'} • {difficulty} • {practiceMode === 'selected_sections' ? `Selected Sections (${selectedSections.length || 'Custom'})` : 'Complete Interview'}
+                {format === 'voice' ? 'ðŸŽ™ Voice Session' : 'ðŸ’¬ Text Assessment'} â€¢ {difficulty} â€¢ {practiceMode === 'selected_sections' ? `Selected Sections (${selectedSections.length || 'Custom'})` : 'Complete Interview'}
               </span>
             </div>
             <h1 className="text-[28px] sm:text-[32px] font-bold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight leading-[1.3]">

@@ -1,6 +1,6 @@
-# PrepNova AI Service
+# PrepBuddy AI Service
 
-The **PrepNova AI Service** is a FastAPI-powered microservice responsible for ingesting, parsing, and extracting structured information from candidate resumes and job descriptions (JDs). It transforms unstructured documents (PDFs and plain text) into validated, schema-compliant JSON representations ready for downstream interview preparation, candidate matching, and RAG (Retrieval-Augmented Generation) pipelines.
+The **PrepBuddy AI Service** is a FastAPI-powered microservice responsible for ingesting, parsing, and extracting structured information from candidate resumes and job descriptions (JDs). It transforms unstructured documents (PDFs and plain text) into validated, schema-compliant JSON representations ready for downstream interview preparation, candidate matching, and RAG (Retrieval-Augmented Generation) pipelines.
 
 ---
 
@@ -28,7 +28,7 @@ The **PrepNova AI Service** is a FastAPI-powered microservice responsible for in
 
 ## Overview
 
-In the PrepNova ecosystem, raw resumes and job descriptions come in varied formats (digital PDFs, scanned documents, or raw text pasted from job boards). This service acts as the dedicated ingestion and parsing layer:
+In the PrepBuddy ecosystem, raw resumes and job descriptions come in varied formats (digital PDFs, scanned documents, or raw text pasted from job boards). This service acts as the dedicated ingestion and parsing layer:
 
 1. **Document Ingestion & Text Extraction**: Reads digital PDF text natively and automatically falls back to OCR for scanned or image-heavy pages.
 2. **Text Normalization**: Cleans whitespace, removes null bytes, and normalizes formatting.
@@ -111,32 +111,32 @@ flowchart TD
 
 ```
 AIService/
-├── app/
-│   ├── api/
-│   │   └── routes/
-│   │       ├── jd.py                  # POST /jd/extract endpoint
-│   │       └── resume.py              # POST /resume/extract endpoint
-│   ├── core/
-│   │   └── config.py                  # Pydantic Settings & environment loader
-│   ├── schemas/
-│   │   ├── jd.py                      # Pydantic models: JobInfo, Requirements, JobDescription
-│   │   └── resume.py                  # Pydantic models: CandidateInfo, Education, Experience, Skills, Project, Resume
-│   └── services/
-│       ├── document/
-│       │   ├── cleaner.py             # Text cleaning & heuristic validation
-│       │   ├── ocr.py                 # Tesseract OCR rendering & text extraction
-│       │   └── pdf_parser.py          # Native PyMuPDF text extractor
-│       ├── extraction/
-│       │   ├── jd_extractor.py        # LangChain JD prompt & structured extraction
-│       │   └── resume_extractor.py    # LangChain Resume prompt & structured extraction
-│       └── llm/
-│           └── client.py              # Centralized ChatGroq instance provider
-├── uploads/                           # Temporary file storage during upload processing
-├── .env.example                       # Reference environment variables
-├── .env                               # Local environment variables (gitignored)
-├── main.py                            # FastAPI application entrypoint & health check
-├── requirements.txt                   # Python package dependencies
-└── README.md                          # Service documentation
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ api/
+â”‚   â”‚   â””â”€â”€ routes/
+â”‚   â”‚       â”œâ”€â”€ jd.py                  # POST /jd/extract endpoint
+â”‚   â”‚       â””â”€â”€ resume.py              # POST /resume/extract endpoint
+â”‚   â”œâ”€â”€ core/
+â”‚   â”‚   â””â”€â”€ config.py                  # Pydantic Settings & environment loader
+â”‚   â”œâ”€â”€ schemas/
+â”‚   â”‚   â”œâ”€â”€ jd.py                      # Pydantic models: JobInfo, Requirements, JobDescription
+â”‚   â”‚   â””â”€â”€ resume.py                  # Pydantic models: CandidateInfo, Education, Experience, Skills, Project, Resume
+â”‚   â””â”€â”€ services/
+â”‚       â”œâ”€â”€ document/
+â”‚       â”‚   â”œâ”€â”€ cleaner.py             # Text cleaning & heuristic validation
+â”‚       â”‚   â”œâ”€â”€ ocr.py                 # Tesseract OCR rendering & text extraction
+â”‚       â”‚   â””â”€â”€ pdf_parser.py          # Native PyMuPDF text extractor
+â”‚       â”œâ”€â”€ extraction/
+â”‚       â”‚   â”œâ”€â”€ jd_extractor.py        # LangChain JD prompt & structured extraction
+â”‚       â”‚   â””â”€â”€ resume_extractor.py    # LangChain Resume prompt & structured extraction
+â”‚       â””â”€â”€ llm/
+â”‚           â””â”€â”€ client.py              # Centralized ChatGroq instance provider
+â”œâ”€â”€ uploads/                           # Temporary file storage during upload processing
+â”œâ”€â”€ .env.example                       # Reference environment variables
+â”œâ”€â”€ .env                               # Local environment variables (gitignored)
+â”œâ”€â”€ main.py                            # FastAPI application entrypoint & health check
+â”œâ”€â”€ requirements.txt                   # Python package dependencies
+â””â”€â”€ README.md                          # Service documentation
 ```
 
 ### File Responsibilities
@@ -218,7 +218,7 @@ Configured in `app/core/config.py`:
 
 | Variable | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `GROQ_API_KEY` | `string` | **Yes** | — | API key for Groq Cloud LLM access. |
+| `GROQ_API_KEY` | `string` | **Yes** | â€” | API key for Groq Cloud LLM access. |
 | `GROQ_MODEL` | `string` | No | `openai/gpt-oss-20b` | Groq-supported model identifier to use for extraction. |
 | `TESSERACT_CMD` | `string` | No | `None` | Absolute executable path to Tesseract binary (e.g. `C:\Program Files\Tesseract-OCR\tesseract.exe`). If omitted, pytesseract looks for `tesseract` on system `PATH`. |
 
@@ -253,7 +253,7 @@ Checks service operational status.
   ```json
   {
     "status": "ok",
-    "service": "prep-nova-ai-service"
+    "service": "prepbuddy-ai-service"
   }
   ```
 
@@ -337,7 +337,7 @@ curl -X POST "http://127.0.0.1:8000/resume/extract" \
       }
     ],
     "certifications": [
-      "AWS Certified Solutions Architect – Associate"
+      "AWS Certified Solutions Architect â€“ Associate"
     ],
     "achievements": [
       "First Place in University Hackathon 2021"

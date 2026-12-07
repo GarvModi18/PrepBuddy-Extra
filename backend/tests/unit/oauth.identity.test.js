@@ -41,7 +41,7 @@ describe("OAuth Identity Mapper Unit Tests", () => {
   it("should handle missing name in Google profile by falling back to email prefix", () => {
     const claims = {
       sub: "12345",
-      email: "dev_candidate@prepnova.io",
+      email: "dev_candidate@prepbuddy.io",
       email_verified: true
     };
 

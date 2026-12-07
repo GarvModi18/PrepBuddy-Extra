@@ -21,7 +21,7 @@ export default function History() {
             role: s.targetRole || s.role || 'Software Engineer',
             practiceMode: s.practiceMode || 'complete',
             selectedSections: s.selectedSections || [],
-            domain: `${s.practiceMode === 'selected_sections' ? 'Selected Sections (' + (s.selectedSections?.length || 0) + ')' : (s.interviewMode || s.mode || 'Complete')} • ${s.questionsAnswered || 0} Questions`,
+            domain: `${s.practiceMode === 'selected_sections' ? 'Selected Sections (' + (s.selectedSections?.length || 0) + ')' : (s.interviewMode || s.mode || 'Complete')} â€¢ ${s.questionsAnswered || 0} Questions`,
             date: s.completedAt ? new Date(s.completedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : (s.date ? new Date(s.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recent'),
             difficulty: s.difficultyLevel || s.difficulty || 'Intermediate',
             score: typeof s.score === 'number' ? s.score : (s.finalScore ? Math.round(s.finalScore * 10) : null),
@@ -82,7 +82,7 @@ export default function History() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `PrepNova_Interview_History_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `PrepBuddy_Interview_History_${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

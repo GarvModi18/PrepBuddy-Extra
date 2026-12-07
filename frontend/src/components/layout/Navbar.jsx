@@ -13,7 +13,7 @@ export default function Navbar() {
   const { user } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeNav, setActiveNav] = useState('Why PrepNova');
+  const [activeNav, setActiveNav] = useState('Why PrepBuddy');
 
   // Authenticated nav links for logged-in candidates
   const authNavLinks = [
@@ -24,7 +24,7 @@ export default function Navbar() {
 
   // Public landing nav links for before login
   const publicNavLinks = [
-    { name: 'Why PrepNova', target: 'why-prepnova' },
+    { name: 'Why PrepBuddy', target: 'why-prepbuddy' },
     { name: 'How It Works', target: 'how-it-works' },
     { name: 'Categories', target: 'categories' },
   ];
@@ -57,13 +57,13 @@ export default function Navbar() {
       <nav className="sticky top-0 z-50 w-full h-[72px] bg-white dark:bg-[#081A3A] border-b border-[#E5E7EB] dark:border-white/[0.08] flex items-center font-sans transition-colors duration-200">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex justify-between items-center h-full">
           
-          {/* Left: PrepNova Logo + Small purple pill */}
+          {/* Left: PrepBuddy Logo + Small purple pill */}
           <div className="flex items-center gap-3">
             <Link to="/" className="flex items-center gap-2.5 group shrink-0">
               <div className="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center text-white font-bold text-base group-hover:opacity-95 transition-opacity shadow-xs">
                 P
               </div>
-              <span className="text-xl font-[800] text-[#111827] dark:text-[#F8FAFC] tracking-tight">PrepNova</span>
+              <span className="text-xl font-[800] text-[#111827] dark:text-[#F8FAFC] tracking-tight">PrepBuddy</span>
             </Link>
             <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-[#102449] text-[10px] font-extrabold text-[#2563EB] dark:text-[#38BDF8] uppercase tracking-wider border border-blue-100 dark:border-white/10">
               AI MOCK INTERVIEW
@@ -198,13 +198,13 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 w-full h-[72px] bg-white dark:bg-[#081A3A] border-b border-[#E5E7EB] dark:border-white/[0.08] flex items-center font-sans transition-colors duration-200">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex justify-between items-center h-full">
         
-        {/* Left: PrepNova Logo + Small pill */}
+        {/* Left: PrepBuddy Logo + Small pill */}
         <div className="flex items-center gap-3">
           <Link to="/" className="flex items-center gap-2.5 group shrink-0">
             <div className="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center text-white font-bold text-base group-hover:opacity-95 transition-opacity shadow-xs">
               P
             </div>
-            <span className="text-xl font-[800] text-[#111827] dark:text-[#F8FAFC] tracking-tight">PrepNova</span>
+            <span className="text-xl font-[800] text-[#111827] dark:text-[#F8FAFC] tracking-tight">PrepBuddy</span>
           </Link>
           <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-[#102449] text-[10px] font-extrabold text-[#2563EB] dark:text-[#38BDF8] uppercase tracking-wider border border-blue-100 dark:border-white/10">
             AI MOCK INTERVIEW

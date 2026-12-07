@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 class InterviewDocument(BaseModel):
     """
     Common representation of searchable content
-    inside PrepNova.
+    inside PrepBuddy.
     """
     content: str
     source: str

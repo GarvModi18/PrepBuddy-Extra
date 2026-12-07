@@ -4,8 +4,10 @@ const {
   evaluateAnswerLocally,
   findQuestion,
   getAvailableRoles,
+  isNonAnswer,
   normalizeLevel,
-  resolveRole
+  resolveRole,
+  roundScore
 } = require("./questionBank.service");
 
 const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
@@ -15,14 +17,6 @@ const BASE_CONTEXT = `
 You are an ethical, realistic, industry-level technical interviewer.
 Ask concise interview questions and evaluate answers fairly for the selected role and difficulty.
 `;
-
-function clampScore(score) {
-  return Math.max(0, Math.min(10, Number(score) || 0));
-}
-
-function roundScore(score) {
-  return Math.round(clampScore(score) * 10) / 10;
-}
 
 async function callGroq(messages, maxTokens = 400) {
   if (!process.env.GROQ_API_KEY) {
@@ -170,8 +164,7 @@ Ask one logical follow-up interview question.
 
 exports.evaluateAnswer = async (role, level, questionRecord, answer) => {
   const answerText = String(answer || "").trim();
-  const normalizedAnswer = answerText.toLowerCase().replace(/[^a-z0-9']+/g, " ").trim();
-  if (!normalizedAnswer || /^(?:idk|i do not know|i don't know|i dont know|dont know|no idea|i have no idea|not sure|i am not sure|i'm not sure|no clue|pass|skip|i cannot answer|i can't answer)$/.test(normalizedAnswer)) {
+  if (isNonAnswer(answerText)) {
     return {
       source: "non_answer",
       correctness: 0,

@@ -1,6 +1,6 @@
-# PrepNova — RAG Context & Planning Pipeline Architecture (Phases 1–5)
+# PrepBuddy â€” RAG Context & Planning Pipeline Architecture (Phases 1â€“5)
 
-This document provides a comprehensive technical guide for developers on how the **PrepNova Context & Planning Pipeline** works from initial document ingestion up to the **Context Planner**, immediately before LLM interview question generation.
+This document provides a comprehensive technical guide for developers on how the **PrepBuddy Context & Planning Pipeline** works from initial document ingestion up to the **Context Planner**, immediately before LLM interview question generation.
 
 ---
 
@@ -75,7 +75,7 @@ Earlier naive chunking strategies vectorized candidate contact details and gener
   - `source`: `"resume"` or `"jd"`
 
 ### 2. Multi-Tenant ChromaDB Scoping (`chroma_store.py`)
-All embeddings use Google’s `text-embedding-004` (768 dimensions) stored in a persistent ChromaDB instance (`data/chroma/chroma.sqlite3`).
+All embeddings use Googleâ€™s `text-embedding-004` (768 dimensions) stored in a persistent ChromaDB instance (`data/chroma/chroma.sqlite3`).
 - **User Scope (`scope="user"`):** Candidate resumes and job descriptions are indexed with `{"scope": "user", "user_id": <id>, "document_id": <id>}`. Strict `$and` filtering guarantees zero data leakage between candidates.
 - **Global Scope (`scope="global"`):** Curated role knowledge documents are tagged with `{"scope": "global", "document_type": "role", "role": <role_name>}` and shared across all sessions.
 
@@ -86,7 +86,7 @@ All embeddings use Google’s `text-embedding-004` (768 dimensions) stored in a 
 **Location:** `app/services/role_knowledge/` & `role_knowledge/`
 
 ### 1. Canonical Role Coverage
-PrepNova provides curated, production-grade technical interview standards across **8 major engineering roles**:
+PrepBuddy provides curated, production-grade technical interview standards across **8 major engineering roles**:
 1. `ai_engineer`: Agents, Python LLM ecosystems, RAG architecture, vector search.
 2. `backend_engineer`: REST/GraphQL API design, database transactions & indexing, system design.
 3. `frontend_engineer`: Component architecture, state management (Zustand/RTK/Context), Core Web Vitals & rendering.
@@ -146,7 +146,7 @@ Inside `retrieve_context_node`, chunks are retrieved with section metadata prese
 ```markdown
 === [Candidate Resume Experience - What candidate has done] ===
 - [EXPERIENCE] Company: Acme Corp | Role: Senior Engineer | Responsibilities: Built FastAPI microservices and distributed queues.
-- [PROJECT] Project: PrepNova | Description: AI Mock interview platform using ChromaDB and LangGraph.
+- [PROJECT] Project: PrepBuddy | Description: AI Mock interview platform using ChromaDB and LangGraph.
 
 === [Target Job Description Requirements - What employer expects] ===
 - [REQUIREMENTS] Required: 3+ years experience with high-throughput distributed systems and PostgreSQL.
@@ -161,7 +161,7 @@ Inside `retrieve_context_node`, chunks are retrieved with section metadata prese
 
 
 ### 4. Difficulty Calibration & Interview Benchmark Matrix (`benchmark.py`)
-To prevent repeated questions and ensure a realistic, well-rounded technical interview, PrepNova introduces the **6-Turn Interview Benchmark Matrix**:
+To prevent repeated questions and ensure a realistic, well-rounded technical interview, PrepBuddy introduces the **6-Turn Interview Benchmark Matrix**:
 
 | Turn | Question Category | Beginner / Junior Focus | Mid-Level Professional Focus | Senior / Staff Engineer Focus |
 | :--- | :--- | :--- | :--- | :--- |

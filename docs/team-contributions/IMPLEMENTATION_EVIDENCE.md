@@ -1,18 +1,18 @@
-# PrepNova: Repository Implementation Evidence & Audit Trail
+# PrepBuddy: Repository Implementation Evidence & Audit Trail
 
-This document provides the verified, code-level technical audit of the **PrepNova** codebase (`d:\Jaimin_Files\Sem3\SOA\PrepNova`). It records the actual implementation evidence, git authorship logs, test execution results, module dependencies, and unresolved personal ownership questions across all subsystems.
+This document provides the verified, code-level technical audit of the **PrepBuddy** codebase (`d:\Jaimin_Files\Sem3\SOA\PrepBuddy`). It records the actual implementation evidence, git authorship logs, test execution results, module dependencies, and unresolved personal ownership questions across all subsystems.
 
 ---
 
 ## 1. Project Overview & Audit Scope
 
-PrepNova is an AI-powered, RAG-based adaptive mock interview simulator and candidate workspace designed to evaluate technical interviewees across custom job descriptions, resumes, and role competencies.
+PrepBuddy is an AI-powered, RAG-based adaptive mock interview simulator and candidate workspace designed to evaluate technical interviewees across custom job descriptions, resumes, and role competencies.
 
 ### Inspected Subsystems
 1. **Frontend**: React 18, Vite 5, TailwindCSS 3, React Router DOM 6, Recharts, Lucide React, Axios client (`frontend/`).
 2. **Backend**: Node.js (v18+), Express 5, MongoDB / Mongoose 9, JWT, Bcrypt, Google OAuth 2.0 (PKCE + OIDC Nonce), Nodemailer, Node test runner (`backend/`).
 3. **AI Microservice**: Python 3.10+, FastAPI, LangChain 0.3+, LangGraph 0.2+, ChromaDB 0.6+, HuggingFace Embeddings (`BAAI/bge-small-en-v1.5`), PyMuPDF, Tesseract OCR, ChatGroq (`AIService/`).
-4. **Data & Persistence**: Local MongoDB community server (`mongodb://127.0.0.1:27017/prepnova`), Persistent ChromaDB vector store (`AIService/data/chroma`).
+4. **Data & Persistence**: Local MongoDB community server (`mongodb://127.0.0.1:27017/PrepBuddy`), Persistent ChromaDB vector store (`AIService/data/chroma`).
 5. **Project Documentation**: Proposal, SRS, Design Specification, Bi-Weekly Status Reports 1–4, 14-Week Plan (`docs/`).
 
 ---
@@ -33,7 +33,7 @@ Git commit analysis across the entire repository history reveals the following c
 
 | Commit Hash | Author | Date | Message / Implementation Summary |
 |---|---|---|---|
-| `9b6c7a9` | Krisha Shah | 2026-08-08 | Initial PrepNova project initialization |
+| `9b6c7a9` | Krisha Shah | 2026-08-08 | Initial PrepBuddy project initialization |
 | `f451802` | Krisha Shah | 2026-08-22 | Add project proposal document |
 | `83004c8` | Krisha Shah | 2026-08-22 | Add project plan document |
 | `2e87cf4` | Varunee Agrawal | 2026-09-01 | Initialize frontend React Vite project |
@@ -49,7 +49,7 @@ Git commit analysis across the entire repository history reveals the following c
 | `c75dece` | Varunee Agrawal | 2026-09-21 | Implement ATS resume analysis empty state and layout |
 | `a3760db` | JAIMIN-TRIVEDI | 2026-09-21 | Add files via upload |
 | `30edf7e` | devpatel | 2026-09-22 | set folder structure |
-| `28a5c12` | devpatel | 2026-09-22 | Merge branch 'main' of https://github.com/Krisha4801/PrepNova |
+| `28a5c12` | devpatel | 2026-09-22 | Merge branch 'main' of https://github.com/Krisha4801/PrepBuddy |
 | `3b07b66` | Varunee Agrawal | 2026-09-23 | Add performance analytics and skill progress rings |
 | `09bc486` | devpatel | 2026-09-23 | Add AI service, Get structure Resume data |
 | `ab8a7c9` | devpatel | 2026-09-24 | Implement Job Description pipeline |
@@ -73,7 +73,7 @@ Git commit analysis across the entire repository history reveals the following c
 
 ## 3. Discrepancy Analysis: Planned Roles vs. Git Authorship
 
-A central finding of this audit is the discrepancy between the planned responsibilities documented in the **Day 1 Presentation (Slide 7)** & **Bi-Weekly Status Report 2 (`7_PrepNova_BiWeekly_Status_Report_2_Code.tex`)** and the actual Git commit authorship:
+A central finding of this audit is the discrepancy between the planned responsibilities documented in the **Day 1 Presentation (Slide 7)** & **Bi-Weekly Status Report 2 (`7_PrepBuddy_BiWeekly_Status_Report_2_Code.tex`)** and the actual Git commit authorship:
 
 ### Team Member Planned vs. Git Authorship Summary
 
@@ -83,14 +83,14 @@ A central finding of this audit is the discrepancy between the planned responsib
 | **Shruti Makwana** | Frontend: interview interface and interview flow | React structure, routing, role selection UI | 0 commits under personal account | Features exist in `InterviewPage.jsx`, `VoiceInterview.jsx`, `TextInterview.jsx`, `SessionSetup.jsx`, `ResultsPage.jsx`. Pushed under `Varunee Agrawal` / `devpatel`. |
 | **Varunee Agrawal** | Backend: auth, user, resume/JD APIs | JWT auth, login/register APIs, input validation | 15 commits (All frontend UI modules) | Authored 15 frontend commits building the initial React Vite app, layout, pages, and components. Backend auth itself was pushed under `Jaimin Trivedi`. |
 | **Kush Dani** | Backend: interview, evaluation, report APIs, DB | DB models, CRUD APIs, unit tests | 0 commits under personal account | Features exist in `backend/src/models/InterviewSession.js`, `models/Resume.js`, `controllers/interview.controller.js`. Pushed under `Jaimin Trivedi` / `devpatel`. |
-| **Krisha Shah** | AI: resume processing, embeddings, RAG | PDF parsing, chunking, embeddings, vector store | 3 commits (Project setup, proposal, plan) | Repository owner (`Krisha4801/PrepNova`). Initialized repository and uploaded academic documentation. AI code pushed under `devpatel`. |
+| **Krisha Shah** | AI: resume processing, embeddings, RAG | PDF parsing, chunking, embeddings, vector store | 3 commits (Project setup, proposal, plan) | Repository owner (`Krisha4801/PrepBuddy`). Initialized repository and uploaded academic documentation. AI code pushed under `devpatel`. |
 | **Garv Modi** | AI: retrieval, evaluation, scoring, vector DB | Retrieval logic, vector DB queries, fallback bank | 0 commits under personal account | Features exist in `AIService/app/services/vectorstore/chroma_store.py`, `app/services/interview/graph.py`. Pushed under `devpatel`. |
 | **Dev Patel** | AI + Frontend: question gen & UX | Question gen AI integration, loading UI | 8 commits (AIService, JD, RAG, LangGraph) | Fully verified in Git. Implemented JD extraction, RAG foundation, role knowledge, LangGraph multi-mode contexts, and setup fixes. |
 | **Jaimin Trivedi** | AI + Backend: AI service & orchestration | Backend-AI integration, staging, pipeline | 12 commits (Backend auth, OAuth, LangGraph client, e2e) | Fully verified in Git. Implemented complete JWT/OAuth/OTP auth, `aiService.client.js`, interview controller, analytics, and automated test suite. |
 
 ### Interpretation for Academic Faculty
 1. **Group Submission / Shared Workstation Pattern**: In student projects, it is standard practice for team members to collaborate on shared machines or send zip/code bundles to a lead or repository administrator (e.g., Varunee for frontend, Dev for AI, Jaimin for backend/orchestration) who pushes the commits.
-2. **Official Status Reports as Secondary Evidence**: `docs/7_PrepNova_BiWeekly_Status_Report_2_Code.tex` explicitly confirms that Hardi, Shruti, Kush, and Garv were actively allocated and working on their specific modules during Weeks 2 and 3.
+2. **Official Status Reports as Secondary Evidence**: `docs/7_PrepBuddy_BiWeekly_Status_Report_2_Code.tex` explicitly confirms that Hardi, Shruti, Kush, and Garv were actively allocated and working on their specific modules during Weeks 2 and 3.
 3. **Academic Integrity Rule**: In the presentation, the team should openly acknowledge that repository pushes were consolidated through four Git accounts (`Varunee`, `devpatel`, `Jaimin Trivedi`, `Krisha`), while technical ownership of the code modules corresponds to the assigned roles.
 
 ---

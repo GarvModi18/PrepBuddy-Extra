@@ -112,7 +112,7 @@ export default function SignupPage() {
               P
             </div>
             <div>
-              <span className="text-xl font-bold tracking-tight text-white">PrepNova</span>
+              <span className="text-xl font-bold tracking-tight text-white">PrepBuddy</span>
               <span className="block text-[11px] font-medium text-slate-400">Interview Intelligence</span>
             </div>
           </Link>
@@ -164,7 +164,7 @@ export default function SignupPage() {
               <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">
                 P
               </div>
-              <span className="text-xl font-bold tracking-tight">PrepNova</span>
+              <span className="text-xl font-bold tracking-tight">PrepBuddy</span>
             </Link>
           </div>
 

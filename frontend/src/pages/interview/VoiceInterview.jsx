@@ -38,10 +38,10 @@ export default function VoiceInterview() {
 
   // Retrieve user choices from route state or localStorage
   const stateData = location.state || {};
-  const role = stateData.targetRole || localStorage.getItem('prepnova_role') || 'Frontend Developer';
-  const difficulty = stateData.difficulty || localStorage.getItem('prepnova_difficulty') || 'Medium';
+  const role = stateData.targetRole || localStorage.getItem('prepbuddy_role') || 'Frontend Developer';
+  const difficulty = stateData.difficulty || localStorage.getItem('prepbuddy_difficulty') || 'Medium';
   const focusSkills = useMemo(() => {
-    return stateData.focusSkills || JSON.parse(localStorage.getItem('prepnova_focus_areas') || '["React", "JavaScript", "System Design"]');
+    return stateData.focusSkills || JSON.parse(localStorage.getItem('prepbuddy_focus_areas') || '["React", "JavaScript", "System Design"]');
   }, [stateData.focusSkills]);
   const candidateName = user?.name || 'Varunee';
 
@@ -573,7 +573,7 @@ export default function VoiceInterview() {
                 <div className="flex flex-col items-center justify-center">
                   <Sparkles className="w-8 h-8 text-blue-400 mb-1" />
                   <span className="text-[11px] font-semibold text-slate-300">
-                    PrepNova AI
+                    PrepBuddy AI
                   </span>
                 </div>
               )}
@@ -601,7 +601,7 @@ export default function VoiceInterview() {
             ) : isRecording ? (
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[12px] font-medium animate-in fade-in duration-200">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                <span className="font-semibold">Microphone active — speaking</span>
+                <span className="font-semibold">Microphone active â€” speaking</span>
               </div>
             ) : isEvaluating ? (
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[12px] font-medium animate-pulse">
@@ -637,7 +637,7 @@ export default function VoiceInterview() {
                 {showHint && (
                   <div className="mt-2.5 max-w-lg p-3 rounded-xl bg-white/[0.04] border border-white/10 text-[13px] text-slate-300 animate-in fade-in duration-150">
                     <p className="flex items-start gap-2 text-left">
-                      <span className="text-blue-400 font-bold">•</span>
+                      <span className="text-blue-400 font-bold">â€¢</span>
                       <span>{currentQuestion.hint}</span>
                     </p>
                   </div>
@@ -757,7 +757,7 @@ export default function VoiceInterview() {
           {/* Subtext info */}
           <div className="flex items-center gap-4 text-[11px] text-slate-500 select-none">
             <span>Adaptive AI evaluates depth & clarity</span>
-            <span>•</span>
+            <span>â€¢</span>
             <button 
               type="button"
               onClick={() => {

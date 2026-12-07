@@ -1,6 +1,6 @@
-# PrepNova – IT643 Audit & Implementation Record
+# PrepBuddy – Software Design & Testing Audit & Implementation Record
 
-This document records all fixes, test additions, and documentation deliverables implemented during the IT643 compliance remediation (excluding deployment, external user evidence, and the `project-final` Git tag).
+This document records all fixes, refactorings, test additions, and documentation deliverables across the prior IT643 compliance remediation (Sections 1–4) and the subsequent PrepBuddy quality refactoring and verification pass (Sections 5–7).
 
 ---
 
@@ -44,5 +44,32 @@ This document records all fixes, test additions, and documentation deliverables 
 | **Silent `except Exception: pass`** | Added `logger = logging.getLogger(__name__)` and replaced silent `pass` blocks in legacy mirror upsert and collection delete with `logger.debug(...)`. | `AIService/app/services/vectorstore/chroma_store.py` |
 | **Deprecated `@app.on_event("startup")`** | Migrated FastAPI startup seeding to `@asynccontextmanager` `lifespan` handler, eliminating FastAPI `DeprecationWarning`. | `AIService/main.py` |
 | **Stale bytecode cache** | Removed orphaned `AIService/app/services/context/__pycache__/planner.cpython-311.pyc` left behind after `planner.py` was removed. | `AIService/app/services/context/` |
-| **Preserved Compatibility Items** | Intentionally retained `EvaluationItemSchema` and `getInterviewReport` legacy response aliases (`weaknesses`, `sectionWiseEvaluations`, etc.) and existing module exports so no frontend or integration consumers break. | Documented in `UBIQUITOUS_LANGUAGE.md` |
+| **Preserved Compatibility Items** | Intentionally retained `EvaluationItemSchema` and `getInterviewReport` legacy response aliases (`weaknesses`, `sectionWiseEvaluations`, etc.), MongoDB DB name (`prepnova`), and ChromaDB collection names (`prepnova_resumes`, `prepnova_jds`, `prepnova_role_kb`, `prep_nova`) so existing data and integrations do not break. | Documented in `UBIQUITOUS_LANGUAGE.md` |
+
+---
+
+## 5. Phase 3 Code Smell Remediation & Architectural Decomposition (PrepBuddy Refactoring)
+
+| Category | Improvement & Defect Fixed | File(s) Modified / Created |
+|---|---|---|
+| **God-Class / Monolith Split (Express)** | Decomposed the 2,085-line `interview.controller.js` into focused domain services (`interviewScoring.service.js`, `interviewBatch.service.js`, `interviewAnalytics.service.js`, `interviewReportHtml.service.js`), leaving `interview.controller.js` as a clean HTTP boundary. Removed dead `activeSessionCache` Map (unbounded memory leak), dead `roleBankTurn`, duplicate `completed`/`evaluating` guard, and debug `GET /test` route. | `backend/src/controllers/interview.controller.js`, `backend/src/services/interview{Scoring,Batch,Analytics,ReportHtml}.service.js`, `backend/src/app.js` |
+| **God-Module Split (Python AI)** | Split the 3,142-line `AIService/app/services/interview/graph.py` into cohesive modules (`text_utils.py`, `fallback_pools.py`, `context_builder.py`, `blueprint.py`, `batch_generator.py`, `followup.py`, `evaluator.py`), keeping `graph.py` as a clean compatibility facade. Consolidated 3x duplicated Chroma JD conflict peek into `check_role_jd_conflict_via_store`. | `AIService/app/services/interview/*.py` |
+| **DRY Document Pipeline** | Extracted shared MongoDB/ChromaDB ownership lookup, chunk `bulkWrite`, delete, and rehydration logic into `document.service.js`, unified multer wrappers in `createDocumentUploadMiddleware`, and extracted PDF/OCR/Chroma indexing into `pipeline.py` (fixing `jd.py` to enforce `.pdf` checks and log OCR fallback failures). Deleted empty 0-byte `loader.py`. | `backend/src/services/document.service.js`, `backend/src/middleware/upload.middleware.js`, `backend/src/controllers/{resume,jd}.controller.js`, `backend/src/routes/{resume,jd}.routes.js`, `AIService/app/services/document/pipeline.py`, `AIService/app/api/routes/{resume,jd,rag,interview}.py` |
+| **Duplicate Rubric & Non-Answer Logic** | Removed duplicated `clampScore`, `roundScore`, and non-answer regex in `llm.service.js`; imports canonical implementations from `questionBank.service.js`. | `backend/src/services/questionBank.service.js`, `backend/src/services/llm.service.js` |
+| **Frontend Dead Code & API Fix** | Removed 33 unimported legacy vanilla-JS / unused components (`main.js`, `style.css`, unused files under `components/{dashboard,home,progress,interview,session}`), removed hidden `#vanilla-app` mount from `index.html`, and fixed `API_ENDPOINTS.INTERVIEW_END` (`undefined` → `DELETE /api/interview/:sessionId`) + `useInterviewSession.js` completion payload forwarding. | `frontend/index.html`, `frontend/src/main.jsx`, `frontend/src/lib/{api,interviewApi}.js`, `frontend/src/hooks/useInterviewSession.js` |
+| **Security & Correctness Bug Fixes** | Enforced production `JWT_SECRET` guard, added `jti` (`crypto.randomUUID()`) to `generateToken` (preventing same-second logout/re-login token hash collisions), fixed default `SMTP_ALLOW_INSECURE_TLS` validation in `email.service.js`, fixed `questionIndex` answer/evaluation alignment (instead of array index), fixed `jdId` persistence in `startInterview`, and fixed `generateSectionBatchFallback` bank ID tracking + distinct templates. | `backend/src/utils/jwt.js`, `backend/src/utils/otp.js`, `backend/src/services/email.service.js`, `backend/src/services/interviewBatch.service.js`, `backend/src/services/interviewScoring.service.js` |
+
+---
+
+## 6. Phase 4 Project-Wide PrepBuddy Renaming
+
+- Updated user-facing branding, UI copy, HTML titles, email templates (`no-reply@prepbuddy.com`, `support@prepbuddy.com`), OAuth display defaults, `STORAGE_KEYS` (`prepbuddy_token`, `prepbuddy_user` with legacy `prepNova_*` fallback), OpenAPI specs, and Markdown documentation from `PrepNova` to `PrepBuddy`.
+- Preserved MongoDB (`prepnova`, `prepnova_test`) and ChromaDB (`prepnova_resumes`, `prepnova_jds`, `prepnova_role_kb`, `prep_nova`) compatibility identifiers per data-migration safety policy.
+
+---
+
+## 7. Phase 5–6 Verification & Documentation Deliverables
+
+- Added/expanded tests in `backend/tests/unit/{interview.batches,document.service,resume.ats,interview.analytics,interview.scoring,interview.controller,jwt}.test.js`, `frontend/tests/frontend_utils.test.mjs`, and `AIService/tests/test_refactored_modules.py`; fixed missing `mongoose.disconnect()` in `dynamic_counts_and_transitions.test.js` and duplicate `after()` in `edge_cases.test.js`.
+- Verified: **143/143** backend unit tests (**83.11%** line coverage), **91/91** backend integration tests (7 suites with MongoDB & live AIService), **48/48** `AIService` Python tests, **9/9** frontend utility unit tests, and **0-error** `vite build`.
 

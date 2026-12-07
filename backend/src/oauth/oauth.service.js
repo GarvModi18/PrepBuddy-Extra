@@ -226,7 +226,7 @@ class OAuthService {
       throw err;
     }
 
-    // Generate standard PrepNova application JWT
+    // Generate standard PrepBuddy application JWT
     const appToken = generateToken({
       id: user._id.toString(),
       email: user.email,

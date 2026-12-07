@@ -1,8 +1,8 @@
-# PrepNova: Legacy Deployment Guide (Render and Hugging Face)
+# PrepBuddy: Legacy Deployment Guide (Render and Hugging Face)
 
 > This guide documents an earlier Render/Hugging Face target. For the current Vercel frontend/backend and AWS AI target, use [VERCEL_DEPLOYMENT_GUIDE.md](VERCEL_DEPLOYMENT_GUIDE.md).
 
-This document defines the production deployment architecture, configuration, and verification steps for PrepNova using free-tier cloud infrastructure.
+This document defines the production deployment architecture, configuration, and verification steps for PrepBuddy using free-tier cloud infrastructure.
 
 ---
 
@@ -10,9 +10,9 @@ This document defines the production deployment architecture, configuration, and
 
 | Tier | Component | Platform & Hardware | Public Domain Target |
 | :--- | :--- | :--- | :--- |
-| **Client Frontend** | React 18 + Vite SPA | Vercel (Hobby Free Tier) | `https://prepnova.vercel.app` |
-| **Application Backend** | Node.js 20 + Express REST API | Render (Web Service Free Tier, 512 MB RAM) | `https://prepnova-api.onrender.com` |
-| **AI / RAG Microservice** | FastAPI (LangChain, LangGraph, Groq) | Hugging Face Spaces (Docker SDK, CPU Basic) | `https://<hf-username>-prepnova-ai.hf.space` |
+| **Client Frontend** | React 18 + Vite SPA | Vercel (Hobby Free Tier) | `https://PrepBuddy.vercel.app` |
+| **Application Backend** | Node.js 20 + Express REST API | Render (Web Service Free Tier, 512 MB RAM) | `https://PrepBuddy-api.onrender.com` |
+| **AI / RAG Microservice** | FastAPI (LangChain, LangGraph, Groq) | Hugging Face Spaces (Docker SDK, CPU Basic) | `https://<hf-username>-PrepBuddy-ai.hf.space` |
 | **Application Database** | MongoDB 7.0 Cluster | MongoDB Atlas (M0 Shared Cluster, 512 MB storage) | `mongodb+srv://...` |
 | **Vector Index & Storage** | ChromaDB (3 Isolated Collections) | Durable in MongoDB `DocumentChunk` with Chroma rehydration | Embedded in AI Microservice Container |
 
@@ -45,7 +45,7 @@ If your Hugging Face account does not permit creating a free CPU Basic Space, do
    - *Memory Considerations*: To stay strictly within Render's 512 MB free tier ceiling, `AIService` relies on lazy proxy loading (`LazyChromaProxy`, `LazyRetrievalProxy`) so embedding weights are not held permanently in idle memory.
 
 2. **Hugging Face Docker Space (If Unlocked on Verified Free Accounts)**:
-   - The repository provides a production-ready [AIService/Dockerfile](file:///d:/Jaimin_Files/Sem3/SOA/SOA_PrepNova/PrepNova/AIService/Dockerfile) pre-configured with Python 3.11-slim, Tesseract OCR system packages, CPU-only PyTorch, non-root user (UID 1000), and port 7860, ready for accounts where CPU Basic is enabled at no charge.
+   - The repository provides a production-ready [AIService/Dockerfile](file:///d:/Jaimin_Files/Sem3/SOA/SOA_PrepBuddy/PrepBuddy/AIService/Dockerfile) pre-configured with Python 3.11-slim, Tesseract OCR system packages, CPU-only PyTorch, non-root user (UID 1000), and port 7860, ready for accounts where CPU Basic is enabled at no charge.
 
 3. **Persistent Self-Hosted Tunnel (Demonstration & Viva Fallback)**:
    - If cloud memory or platform billing constraints block cloud AI hosting, run the FastAPI microservice locally on the evaluation machine with a configured, named Cloudflare Tunnel (or ngrok auth token) pointing to port 8000.
@@ -59,11 +59,11 @@ If your Hugging Face account does not permit creating a free CPU Basic Space, do
 ```env
 PORT=5000
 NODE_ENV=production
-MONGO_URI=mongodb+srv://<admin>:<password>@cluster0.mongodb.net/prepnova?retryWrites=true&w=majority
-JWT_SECRET=super_secret_prepnova_production_jwt_key_2026_at_least_64_chars_long
+MONGO_URI=mongodb+srv://<admin>:<password>@cluster0.mongodb.net/PrepBuddy?retryWrites=true&w=majority
+JWT_SECRET=super_secret_PrepBuddy_production_jwt_key_2026_at_least_64_chars_long
 JWT_EXPIRES_IN=7d
-FRONTEND_URL=https://prepnova.vercel.app
-AI_SERVICE_URL=https://<hf-username>-prepnova-ai.hf.space
+FRONTEND_URL=https://PrepBuddy.vercel.app
+AI_SERVICE_URL=https://<hf-username>-PrepBuddy-ai.hf.space
 AI_SERVICE_API_KEY=your_shared_secret_ai_key_between_backend_and_fastapi
 AI_SERVICE_TIMEOUT_MS=45000
 AUTH_RATE_LIMIT_MAX=100
@@ -81,7 +81,7 @@ PORT=7860
 
 ### C. React Frontend (`frontend/.env.production` / Vercel Environment Variables)
 ```env
-VITE_API_URL=https://prepnova-api.onrender.com
+VITE_API_URL=https://PrepBuddy-api.onrender.com
 ```
 
 ---
@@ -90,9 +90,9 @@ VITE_API_URL=https://prepnova-api.onrender.com
 
 To survive ephemeral cloud container restarts (such as Hugging Face Spaces sleep cycles or Render spin-downs):
 1. **Three Isolated Collections**:
-   - `prepnova_resumes`: Candidate resume chunks and extracted skills.
-   - `prepnova_jds`: Target job description chunks.
-   - `prepnova_role_kb`: Pre-seeded role knowledge questions and rubrics.
+   - `PrepBuddy_resumes`: Candidate resume chunks and extracted skills.
+   - `PrepBuddy_jds`: Target job description chunks.
+   - `PrepBuddy_role_kb`: Pre-seeded role knowledge questions and rubrics.
 2. **MongoDB `DocumentChunk` Persistence**:
    - Every chunk and its pre-computed 384-d vector (`BAAI/bge-small-en-v1.5`) is stored in the MongoDB `DocumentChunk` collection with compound unique index:
      `{ userId: 1, documentType: 1, documentId: 1, chunkIndex: 1 }`.
@@ -108,13 +108,13 @@ To survive ephemeral cloud container restarts (such as Hugging Face Spaces sleep
 
 ### Step 1: MongoDB Atlas Setup
 1. Create a free M0 cluster on MongoDB Atlas.
-2. Create a database user `prepnova-admin`.
+2. Create a database user `PrepBuddy-admin`.
 3. Allow network access from anywhere (`0.0.0.0/0`) since cloud hosts use dynamic IP ranges.
-4. Copy the connection URI: `mongodb+srv://prepnova-admin:<password>@cluster0.mongodb.net/prepnova?retryWrites=true&w=majority`.
+4. Copy the connection URI: `mongodb+srv://PrepBuddy-admin:<password>@cluster0.mongodb.net/PrepBuddy?retryWrites=true&w=majority`.
 
 ### Step 2: Deploy AI Microservice to Hugging Face Spaces
 1. Create a new Space on Hugging Face:
-   - Name: `prepnova-ai`
+   - Name: `PrepBuddy-ai`
    - License: MIT
    - SDK: **Docker** (Blank)
    - Hardware: **CPU Basic (2 vCPU · 16 GB RAM) — Free**
@@ -123,10 +123,10 @@ To survive ephemeral cloud container restarts (such as Hugging Face Spaces sleep
    - `AI_SERVICE_API_KEY`
    - `GROQ_MODEL=openai/gpt-oss-20b`
 3. Push the `AIService/` directory contents (including `Dockerfile`, `requirements.txt`, and `app/`) to the Hugging Face Space Git repository.
-4. Once built, verify the public URL: `https://<username>-prepnova-ai.hf.space/health` returns `{"status":"ok","service":"prep-nova-ai-service"}`.
+4. Once built, verify the public URL: `https://<username>-PrepBuddy-ai.hf.space/health` returns `{"status":"ok","service":"prep-nova-ai-service"}`.
 
 ### Step 3: Deploy Express Backend to Render
-1. Create a new **Web Service** on Render connected to GitHub repository `Krisha4801/PrepNova`.
+1. Create a new **Web Service** on Render connected to GitHub repository `Krisha4801/PrepBuddy`.
 2. Configure settings:
    - Root Directory: `backend`
    - Environment: `Node`
@@ -134,7 +134,7 @@ To survive ephemeral cloud container restarts (such as Hugging Face Spaces sleep
    - Start Command: `node src/index.js`
    - Plan: **Free**
 3. Add Environment Variables specified in Section 3.A.
-4. Once live, verify `GET https://prepnova-api.onrender.com/health` returns `{"status":"ok","database":"connected"}`.
+4. Once live, verify `GET https://PrepBuddy-api.onrender.com/health` returns `{"status":"ok","database":"connected"}`.
 
 ### Step 4: Deploy Frontend to Vercel
 1. In Vercel, import the Git repository.
@@ -144,7 +144,7 @@ To survive ephemeral cloud container restarts (such as Hugging Face Spaces sleep
    - Build Command: `npm run build`
    - Output Directory: `dist`
 3. Add Environment Variable:
-   - `VITE_API_URL=https://prepnova-api.onrender.com`
+   - `VITE_API_URL=https://PrepBuddy-api.onrender.com`
 4. Deploy. The `frontend/vercel.json` SPA catch-all rewrite rules guarantee that client-side React routes (`/interview`, `/results/:id`, `/history`) resolve seamlessly without 404 errors.
 
 ---
@@ -152,10 +152,10 @@ To survive ephemeral cloud container restarts (such as Hugging Face Spaces sleep
 ## 6. Production Smoke-Test Checklist
 
 Verify live deployment end-to-end:
-- [ ] `GET https://prepnova-api.onrender.com/health` returns `{"status":"ok","database":"connected"}`.
+- [ ] `GET https://PrepBuddy-api.onrender.com/health` returns `{"status":"ok","database":"connected"}`.
 - [ ] `GET https://<ai-service-url>/health` returns `{"status":"ok","service":"prep-nova-ai-service"}`.
-- [ ] Candidate registration and JWT issuance at `https://prepnova.vercel.app/register`.
-- [ ] Resume upload parses text and indexes chunks into `prepnova_resumes`.
+- [ ] Candidate registration and JWT issuance at `https://PrepBuddy.vercel.app/register`.
+- [ ] Resume upload parses text and indexes chunks into `PrepBuddy_resumes`.
 - [ ] Candidate starts interview turn; verifies question grounded in candidate experience.
 - [ ] Answer evaluation runs via LangGraph judge and calculates adaptive progression.
 - [ ] Final scorecard report renders on `/results/:id`.

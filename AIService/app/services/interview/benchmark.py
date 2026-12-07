@@ -1,5 +1,5 @@
 """
-PrepNova Interview Benchmark & Difficulty Calibration Engine.
+PrepBuddy Interview Benchmark & Difficulty Calibration Engine.
 Defines a structured, realistic interview rubric across 6 distinct question types:
 1. Core Technical Concept & Syntax
 2. Practical Implementation / Coding Logic

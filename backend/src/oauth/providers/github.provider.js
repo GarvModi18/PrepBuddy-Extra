@@ -83,10 +83,10 @@ class GitHubOAuthProvider extends BaseOAuthProvider {
     try {
       const [userRes, emailsRes] = await Promise.all([
         axios.get(this.config.userinfoEndpoint, {
-          headers: { Authorization: `Bearer ${accessToken}`, "User-Agent": "PrepNova-OAuth" }
+          headers: { Authorization: `Bearer ${accessToken}`, "User-Agent": "PrepBuddy-OAuth" }
         }),
         axios.get(this.config.emailsEndpoint, {
-          headers: { Authorization: `Bearer ${accessToken}`, "User-Agent": "PrepNova-OAuth" }
+          headers: { Authorization: `Bearer ${accessToken}`, "User-Agent": "PrepBuddy-OAuth" }
         }).catch(() => ({ data: [] }))
       ]);
 

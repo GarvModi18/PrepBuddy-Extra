@@ -105,6 +105,8 @@ async def evaluate_interview_answer(request: EvaluateAnswerRequest):
 
         return output_eval
 
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

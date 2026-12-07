@@ -1,16 +1,14 @@
-# PrepNova Edge-Case Handling, AI Personalization & Reliability Verification Report
+# PrepBuddy Edge-Case Handling, AI Personalization & Reliability Verification Report
 
 **Author**: Senior Full-Stack Engineer, AI/RAG Architect & Security Auditor  
 **Date**: October 2026  
-**Repository**: PrepNova (`Krisha4801/PrepNova`)  
-**Specification**: `PrepNova_Edge_Case_Analysis.pdf`  
-**Tracker Document**: [`docs/EDGE_CASE_IMPLEMENTATION_TRACKER.md`](file:///d:/Jaimin_Files/Sem3/SOA/PrepNova/docs/EDGE_CASE_IMPLEMENTATION_TRACKER.md)
+**Specification**: `PrepBuddy_Edge_Case_Analysis.pdf`  
 
 ---
 
 ## 1. Executive Summary
 
-This report documents the comprehensive implementation, hardening, and verification of all edge-case handling, AI personalization, and reliability requirements specified in **`PrepNova_Edge_Case_Analysis.pdf`** across the PrepNova full-stack architecture:
+This report documents the comprehensive implementation, hardening, and verification of all edge-case handling, AI personalization, and reliability requirements specified in **`PrepBuddy_Edge_Case_Analysis.pdf`** across the PrepBuddy full-stack architecture:
 
 - **Frontend**: React (Vite) + Tailwind CSS + Lucide Icons
 - **Backend API Gateway**: Node.js / Express + Mongoose + JWT Auth
@@ -23,7 +21,7 @@ Every requirement across all **7 input combinations**, **6-dimension explainable
 
 ## 2. Seven Input Combinations & Baseline Decision Flow
 
-PrepNova supports all 7 combinations of candidate inputs seamlessly without crashes, hallucinations, or silent assumptions:
+PrepBuddy supports all 7 combinations of candidate inputs seamlessly without crashes, hallucinations, or silent assumptions:
 
 | Combination | Input Provided | Implemented Behavior & Edge-Case Protection | Status |
 |---|---|---|---|
@@ -89,7 +87,7 @@ The Express backend was updated with dedicated endpoints and strict multi-tenant
 
 ## 6. Frontend Explainable Fit Display & Interaction
 
-The frontend review page [`frontend/src/pages/ReviewInterviewPage.jsx`](file:///d:/Jaimin_Files/Sem3/SOA/PrepNova/frontend/src/pages/ReviewInterviewPage.jsx) has been upgraded with real-time fit analysis:
+The frontend review page [`frontend/src/pages/ReviewInterviewPage.jsx`](file:///d:/Jaimin_Files/Sem3/SOA/PrepBuddy/frontend/src/pages/ReviewInterviewPage.jsx) has been upgraded with real-time fit analysis:
 
 - **Pre-Flight Validation**: On mount, asynchronously evaluates candidate inputs against `/api/interview/validate`.
 - **Status Badges**: Visual indicators for `READY` (Emerald), `READY_WITH_WARNINGS` (Amber), `NEEDS_CLARIFICATION` (Purple), and `INSUFFICIENT_EVIDENCE` (Rose).
@@ -117,7 +115,7 @@ The adaptive difficulty calibration in `backend/src/controllers/interview.contro
 ### 1. Python Edge-Case Test Suite (`AIService/scripts/test_pdf_edge_cases.py`)
 ```text
 ================================================================================
-PREPNOVA COMPLETE EDGE-CASE ANALYSIS & 7-COMBINATION VALIDATION SUITE
+PrepBuddy COMPLETE EDGE-CASE ANALYSIS & 7-COMBINATION VALIDATION SUITE
 ================================================================================
 
 [TEST 1] Combination 1: Resume Only
@@ -212,21 +210,21 @@ To reproduce the verification locally at any time:
 
 1. **AI Service Edge-Case Suite**:
    ```powershell
-   cd d:\Jaimin_Files\Sem3\SOA\PrepNova\AIService
+   cd d:\Jaimin_Files\Sem3\SOA\PrepBuddy\AIService
    .venv\Scripts\python.exe scripts\test_pdf_edge_cases.py
    ```
 2. **Backend Edge-Case Integration Suite**:
    ```powershell
-   cd d:\Jaimin_Files\Sem3\SOA\PrepNova\backend
+   cd d:\Jaimin_Files\Sem3\SOA\PrepBuddy\backend
    node --test tests/integration/edge_cases.test.js
    ```
 3. **Backend Unit Suite**:
    ```powershell
-   cd d:\Jaimin_Files\Sem3\SOA\PrepNova\backend
+   cd d:\Jaimin_Files\Sem3\SOA\PrepBuddy\backend
    node --test tests/unit/*.test.js
    ```
 4. **Frontend Build Verification**:
    ```powershell
-   cd d:\Jaimin_Files\Sem3\SOA\PrepNova\frontend
+   cd d:\Jaimin_Files\Sem3\SOA\PrepBuddy\frontend
    npm run build
    ```

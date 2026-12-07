@@ -30,7 +30,7 @@ export default function ResultsPage() {
   const location = useLocation();
 
   const stateData = location.state || {};
-  const sessionId = paramSessionId || stateData.sessionId || localStorage.getItem('prepnova_session_id') || '';
+  const sessionId = paramSessionId || stateData.sessionId || localStorage.getItem('prepbuddy_session_id') || '';
   
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(Boolean(sessionId));
@@ -115,8 +115,8 @@ export default function ResultsPage() {
     }
   };
 
-  const role = report?.targetRole || stateData.role || localStorage.getItem('prepnova_role') || 'Software Engineer';
-  const difficulty = report?.difficultyLevel || stateData.difficulty || localStorage.getItem('prepnova_difficulty') || 'Intermediate';
+  const role = report?.targetRole || stateData.role || localStorage.getItem('prepbuddy_role') || 'Software Engineer';
+  const difficulty = report?.difficultyLevel || stateData.difficulty || localStorage.getItem('prepbuddy_difficulty') || 'Intermediate';
 
   const rawScore = typeof report?.finalScore === 'number'
     ? report.finalScore
@@ -139,7 +139,7 @@ export default function ResultsPage() {
 
   const introEvaluation = report?.introEvaluation || null;
   const sectionSummaries = report?.sectionSummaries || {};
-  const practiceMode = report?.practiceMode || stateData.practiceMode || localStorage.getItem('prepnova_practice_mode') || 'complete';
+  const practiceMode = report?.practiceMode || stateData.practiceMode || localStorage.getItem('prepbuddy_practice_mode') || 'complete';
   const selectedSections = report?.selectedSections || stateData.selectedSections || [];
   const sectionWiseEvaluations = report?.sectionWiseEvaluations || report?.finalReport?.sectionWiseEvaluations || stateData.sectionWiseEvaluations || null;
 
@@ -193,7 +193,7 @@ export default function ResultsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `PrepNova_Report_${role.replace(/\s+/g, '_')}_${Date.now()}.html`;
+    a.download = `PrepBuddy_Report_${role.replace(/\s+/g, '_')}_${Date.now()}.html`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -222,7 +222,7 @@ export default function ResultsPage() {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>PrepNova Performance Report - ${escapeHtml(role)}</title>
+  <title>PrepBuddy Performance Report - ${escapeHtml(role)}</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1e293b; padding: 36px; max-width: 800px; margin: 0 auto; line-height: 1.5; }
     .header { border-bottom: 2px solid #4f46e5; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
@@ -239,7 +239,7 @@ export default function ResultsPage() {
 <body>
   <div class="header">
     <div>
-      <h1 class="title">PrepNova Mock Interview Performance Report</h1>
+      <h1 class="title">PrepBuddy Mock Interview Performance Report</h1>
       <p style="margin: 4px 0 0 0; color: #64748b;">Target Role: ${escapeHtml(role)} | Questions Completed: ${escapeHtml(questionsCount)}/${escapeHtml(totalQuestions)} | Duration: ${escapeHtml(durationText)}</p>
     </div>
     <span class="badge">${escapeHtml(difficulty)}</span>
@@ -349,7 +349,7 @@ export default function ResultsPage() {
               </h2>
               <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
                 <span className="capitalize font-semibold text-slate-300">Tier: {difficulty}</span>
-                <span className="text-slate-400">•</span>
+                <span className="text-slate-400">â€¢</span>
                 <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold ${
                   practiceMode === 'selected_sections'
                     ? 'bg-purple-900/60 text-purple-300 border border-purple-700/50'
@@ -357,9 +357,9 @@ export default function ResultsPage() {
                 }`}>
                   {practiceMode === 'selected_sections' ? `Selected Sections (${selectedSections.length || 'Custom'})` : 'Complete Interview'}
                 </span>
-                <span className="text-slate-400">•</span>
+                <span className="text-slate-400">â€¢</span>
                 <span className="text-slate-300 font-mono">{durationText}</span>
-                <span className="text-slate-400">•</span>
+                <span className="text-slate-400">â€¢</span>
                 <span className="text-slate-300">{questionsCount}/{totalQuestions} questions completed</span>
               </div>
             </div>

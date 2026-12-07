@@ -18,15 +18,15 @@ export default function TextInterview() {
 
   // Retrieve configuration from route state or localStorage
   const stateData = location.state || {};
-  const role = stateData.targetRole || localStorage.getItem('prepnova_role') || 'Frontend Developer';
-  const difficulty = stateData.difficulty || localStorage.getItem('prepnova_difficulty') || 'Medium';
+  const role = stateData.targetRole || localStorage.getItem('prepbuddy_role') || 'Frontend Developer';
+  const difficulty = stateData.difficulty || localStorage.getItem('prepbuddy_difficulty') || 'Medium';
   const focusSkills = useMemo(() => {
-    return stateData.focusSkills || JSON.parse(localStorage.getItem('prepnova_focus_areas') || '["React", "DSA", "SQL"]');
+    return stateData.focusSkills || JSON.parse(localStorage.getItem('prepbuddy_focus_areas') || '["React", "DSA", "SQL"]');
   }, [stateData.focusSkills]);
   const interviewTypes = useMemo(() => {
-    return stateData.interviewTypes || JSON.parse(localStorage.getItem('prepnova_interview_types') || '{"technical": true, "hr": true}');
+    return stateData.interviewTypes || JSON.parse(localStorage.getItem('prepbuddy_interview_types') || '{"technical": true, "hr": true}');
   }, [stateData.interviewTypes]);
-  const questionCount = Number(stateData.questionCount) || Number(localStorage.getItem('prepnova_question_count')) || 6;
+  const questionCount = Number(stateData.questionCount) || Number(localStorage.getItem('prepbuddy_question_count')) || 6;
 
   // Generate dynamic questions
   const questions = useMemo(() => {

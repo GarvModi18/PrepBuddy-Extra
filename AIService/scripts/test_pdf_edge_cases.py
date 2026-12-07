@@ -1,6 +1,6 @@
 """
-Comprehensive Edge-Case & 7-Combination Test Suite for PrepNova
-Validates all requirements from PrepNova_Edge_Case_Analysis.pdf:
+Comprehensive Edge-Case & 7-Combination Test Suite for PrepBuddy
+Validates all requirements from PrepBuddy_Edge_Case_Analysis.pdf:
 - Combination 1: Resume only
 - Combination 2: JD only (standard & vague)
 - Combination 3: Role only
@@ -30,7 +30,7 @@ from app.services.interview.graph import calculate_next_difficulty
 
 def run_edge_case_tests():
     print("=" * 80)
-    print("PREPNOVA COMPLETE EDGE-CASE ANALYSIS & 7-COMBINATION VALIDATION SUITE")
+    print("PREPBUDDY COMPLETE EDGE-CASE ANALYSIS & 7-COMBINATION VALIDATION SUITE")
     print("=" * 80)
 
     validator = RoleValidationService()

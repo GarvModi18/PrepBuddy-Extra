@@ -5,7 +5,7 @@ import { INTERVIEW_DEFAULTS, STORAGE_KEYS } from '../constants/interview';
  * Resolves the interview configuration.
  * Route state (set by the setup pages) wins, then localStorage, then defaults.
  *
- * @returns {{ role: string, difficulty: string, totalQuestions: number, firstQuestion?: string, resumeId?: string, jdId?: string }}
+ * @returns {{ role: string, difficulty: string, totalQuestions: number, questionCountMode: string, firstQuestion?: string, resumeId?: string, jdId?: string }}
  */
 export default function useInterviewConfig() {
   const { state } = useLocation();
@@ -18,15 +18,15 @@ export default function useInterviewConfig() {
       INTERVIEW_DEFAULTS.DIFFICULTY,
     totalQuestions:
       (typeof state?.questionCount === 'number' && state.questionCount) ||
-      Number(localStorage.getItem('prepnova_question_count')) ||
+      Number(localStorage.getItem(STORAGE_KEYS.QUESTION_COUNT)) ||
       INTERVIEW_DEFAULTS.QUESTION_COUNT,
     questionCountMode:
       state?.questionCountMode ||
       state?.questionCount ||
-      localStorage.getItem('prepnova_question_count') ||
+      localStorage.getItem(STORAGE_KEYS.QUESTION_COUNT) ||
       '6',
     firstQuestion: state?.firstQuestion || null,
-    resumeId: state?.resumeId || localStorage.getItem('prepnova_resume_id') || null,
-    jdId: state?.jdId || localStorage.getItem('prepnova_jd_id') || null,
+    resumeId: state?.resumeId || localStorage.getItem(STORAGE_KEYS.RESUME_ID) || null,
+    jdId: state?.jdId || localStorage.getItem(STORAGE_KEYS.JD_ID) || null,
   };
 }

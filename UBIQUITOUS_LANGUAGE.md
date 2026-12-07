@@ -1,6 +1,6 @@
-# Ubiquitous Language – PrepNova
+# Ubiquitous Language – PrepBuddy
 
-This document defines the canonical domain terminology used across PrepNova's React frontend, Node.js/Express backend, MongoDB schemas, and Python FastAPI AI microservice.
+This document defines the canonical domain terminology used across PrepBuddy's React frontend, Node.js/Express backend, MongoDB schemas, and Python FastAPI AI microservice.
 
 ---
 

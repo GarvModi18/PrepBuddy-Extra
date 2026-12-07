@@ -29,7 +29,7 @@ export function generateOpeningQuestion({ candidateName = 'there', targetRole = 
   return {
     id: 'intro_welcome',
     category: 'Introduction',
-    title: `Hello ${cleanName}, welcome to PrepNova. I'm your interviewer for today's ${targetRole} mock interview. We'll have a 25-minute conversation covering technical knowledge, problem solving, and behavioral situations. Let's begin with a quick introduction. Tell me about yourself.`,
+    title: `Hello ${cleanName}, welcome to PrepBuddy. I'm your interviewer for today's ${targetRole} mock interview. We'll have a 25-minute conversation covering technical knowledge, problem solving, and behavioral situations. Let's begin with a quick introduction. Tell me about yourself.`,
     hint: 'Highlight your primary technical stack, your most impactful recent project, and what drives your engineering decisions.',
     stage: 'Introduction',
     difficultyLevel: 'Foundational'

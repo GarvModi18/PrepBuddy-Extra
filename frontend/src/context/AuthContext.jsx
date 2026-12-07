@@ -102,7 +102,7 @@ export function AuthProvider({ children }) {
     }
     const updatedUser = { ...user, ...updatedData };
     setUser(updatedUser);
-    localStorage.setItem('prepNova_user', JSON.stringify(updatedUser));
+    localStorage.setItem('prepbuddy_user', JSON.stringify(updatedUser));
     return updatedUser;
   };
 

@@ -66,7 +66,7 @@ class EmailService {
           pass: pass || ""
         },
         tls: {
-          rejectUnauthorized: false
+          rejectUnauthorized: process.env.SMTP_ALLOW_INSECURE_TLS !== "true"
         }
       });
     }
@@ -107,15 +107,13 @@ class EmailService {
     // Interpolate child template
     let content = childTemplate;
     for (const [key, value] of Object.entries(mergedData)) {
-      const regex = new RegExp(`{{${key}}}`, "g");
-      content = content.replace(regex, value != null ? String(value) : "");
+      content = content.replaceAll(`{{${key}}}`, value != null ? String(value) : "");
     }
 
     // Interpolate base template
-    let finalHtml = baseTemplate.replace(/{{content}}/g, content);
+    let finalHtml = baseTemplate.replaceAll("{{content}}", content);
     for (const [key, value] of Object.entries(mergedData)) {
-      const regex = new RegExp(`{{${key}}}`, "g");
-      finalHtml = finalHtml.replace(regex, value != null ? String(value) : "");
+      finalHtml = finalHtml.replaceAll(`{{${key}}}`, value != null ? String(value) : "");
     }
 
     return finalHtml;
@@ -125,12 +123,12 @@ class EmailService {
    * Get default sender address and display name from environment.
    */
   getFromAddress() {
-    const fromName = process.env.EMAIL_FROM_NAME || "PrepNova";
+    const fromName = process.env.EMAIL_FROM_NAME || "PrepBuddy";
     const fromAddress =
       process.env.EMAIL_FROM ||
       process.env.EMAIL_USER ||
       process.env.SMTP_USER ||
-      "no-reply@prepnova.com";
+      "no-reply@prepbuddy.com";
     return `"${fromName}" <${fromAddress}>`;
   }
 
@@ -170,7 +168,7 @@ class EmailService {
 
     const transporter = this.getTransporter();
     const from = this.getFromAddress();
-    const replyTo = process.env.EMAIL_REPLY_TO || "support@prepnova.com";
+    const replyTo = process.env.EMAIL_REPLY_TO || "support@prepbuddy.com";
 
     try {
       const info = await transporter.sendMail({
@@ -210,7 +208,7 @@ class EmailService {
    * Sends the 6-digit Password Reset OTP email.
    */
   async sendPasswordResetEmail({ to, name, otp, expiresInMinutes = 10 }) {
-    const subject = "Reset your PrepNova password";
+    const subject = "Reset your PrepBuddy password";
     const safeName = name ? name.trim() : "Candidate";
 
     const html = this.renderTemplate("password-reset", {
@@ -221,23 +219,23 @@ class EmailService {
     });
 
     const text = [
-      "PREPNOVA - Password Reset Request",
-      "==================================",
+      "PREPBUDDY - Password Reset Request",
+      "===================================",
       "",
       `Hello ${safeName},`,
       "",
-      "We received a request to reset the password associated with your PrepNova account.",
+      "We received a request to reset the password associated with your PrepBuddy account.",
       "",
       `Your 6-digit verification code is: ${otp}`,
       `This code will expire in ${expiresInMinutes} minutes.`,
       "",
       "For your security:",
       "- Never share this code with anyone.",
-      "- PrepNova support will never ask you for this code.",
+      "- PrepBuddy support will never ask you for this code.",
       "- If you did not request a password reset, you can safely ignore this email.",
       "",
       "Regards,",
-      "PrepNova Security Team"
+      "PrepBuddy Security Team"
     ].join("\n");
 
     return await this.sendMail({ to, subject, html, text });
@@ -247,7 +245,7 @@ class EmailService {
    * Sends password changed confirmation security notice.
    */
   async sendPasswordChangedEmail({ to, name, email }) {
-    const subject = "Your PrepNova password was changed";
+    const subject = "Your PrepBuddy password was changed";
     const safeName = name ? name.trim() : "Candidate";
     const timestamp = new Date().toUTCString();
 
@@ -259,19 +257,19 @@ class EmailService {
     });
 
     const text = [
-      "PREPNOVA - Security Alert",
-      "=========================",
+      "PREPBUDDY - Security Alert",
+      "==========================",
       "",
       `Hello ${safeName},`,
       "",
-      `The password for your PrepNova account (${email || to}) was successfully changed on ${timestamp}.`,
+      `The password for your PrepBuddy account (${email || to}) was successfully changed on ${timestamp}.`,
       "",
       "All existing active sessions across your devices have been terminated for security. You can now sign in with your new password.",
       "",
-      "If you did not authorize this change, please contact our security team immediately at support@prepnova.com.",
+      "If you did not authorize this change, please contact our security team immediately at support@prepbuddy.com.",
       "",
       "Regards,",
-      "PrepNova Security Team"
+      "PrepBuddy Security Team"
     ].join("\n");
 
     return await this.sendMail({ to, subject, html, text });
@@ -281,7 +279,7 @@ class EmailService {
    * Sends informational notice to users whose account was registered via Google OAuth.
    */
   async sendGoogleAccountNoticeEmail({ to, name }) {
-    const subject = "Google Sign-In Account Notice - PrepNova";
+    const subject = "Google Sign-In Account Notice - PrepBuddy";
     const safeName = name ? name.trim() : "Candidate";
 
     const html = this.renderTemplate("google-account-notice", {
@@ -290,12 +288,12 @@ class EmailService {
     });
 
     const text = [
-      "PREPNOVA - Account Notice",
-      "=========================",
+      "PREPBUDDY - Account Notice",
+      "==========================",
       "",
       `Hello ${safeName},`,
       "",
-      "We received a password reset request for your PrepNova account.",
+      "We received a password reset request for your PrepBuddy account.",
       "However, your account was created using Google Sign-In and does not use a separate password.",
       "",
       "Please sign in by clicking 'Continue with Google' on the login page.",
@@ -303,7 +301,7 @@ class EmailService {
       "If you did not request this, you can safely ignore this email.",
       "",
       "Regards,",
-      "PrepNova Security Team"
+      "PrepBuddy Security Team"
     ].join("\n");
 
     return await this.sendMail({ to, subject, html, text });

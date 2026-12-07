@@ -1,5 +1,5 @@
 /**
- * PrepNova k6 Performance & Load Test Suite
+ * PrepBuddy k6 Performance & Load Test Suite
  * 
  * Benchmarks:
  * 1. User Authentication (Registration / Login / JWT generation)

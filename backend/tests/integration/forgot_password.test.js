@@ -106,7 +106,7 @@ describe("Production Forgot Password & OTP Password Reset Integration Tests", ()
       const sent = emailService.sentEmails[0];
       assert.ok(sent, "Email must be dispatched via emailService");
       assert.strictEqual(sent.to, "jaimin_reset@example.com");
-      assert.strictEqual(sent.subject, "Reset your PrepNova password");
+      assert.strictEqual(sent.subject, "Reset your PrepBuddy password");
       assert.match(sent.text, /\b\d{6}\b/, "Email must contain 6-digit OTP");
 
       // Extract raw OTP from email to verify hashing
@@ -374,7 +374,7 @@ describe("Production Forgot Password & OTP Password Reset Integration Tests", ()
 
       // 4. Verify password-changed security email was sent
       const confirmationEmail = emailService.sentEmails.find(
-        (e) => e.subject === "Your PrepNova password was changed"
+        (e) => e.subject === "Your PrepBuddy password was changed"
       );
       assert.ok(confirmationEmail, "Must send security confirmation email");
       assert.strictEqual(confirmationEmail.to, testEmail);

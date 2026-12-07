@@ -1,5 +1,5 @@
 """
-Automated Comprehensive Test Suite for PrepNova Question Generation Architecture.
+Automated Comprehensive Test Suite for PrepBuddy Question Generation Architecture.
 Validates:
 1. Deterministic mode validation and source policy enforcement across all context combinations.
 2. Cross-source pollution prevention (ensuring unpermitted IDs cannot leak).
@@ -31,7 +31,7 @@ from app.services.embeddings.service import EmbeddingService
 
 def run_tests():
     print("=" * 70)
-    print("RUNNING PREPNOVA QUESTION GENERATION PIPELINE AUDIT TEST SUITE")
+    print("RUNNING PREPBUDDY QUESTION GENERATION PIPELINE AUDIT TEST SUITE")
     print("=" * 70)
 
     embedding_service = EmbeddingService()

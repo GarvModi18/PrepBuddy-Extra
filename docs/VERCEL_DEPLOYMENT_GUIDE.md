@@ -1,4 +1,4 @@
-# PrepNova deployment on Vercel
+# PrepBuddy deployment on Vercel
 
 This guide covers the current target architecture: the React/Vite frontend and Express API are separate Vercel projects from this repository; the FastAPI AI service runs on AWS EC2 behind HTTPS. Deploy the backend first, then configure and deploy the frontend with its API URL.
 
@@ -23,7 +23,7 @@ Set these in the **backend Vercel project** for Preview and Production as needed
 | `JWT_SECRET` | Long random secret for application tokens. |
 | `JWT_EXPIRES_IN` | Token lifetime, for example `7d`. |
 | `FRONTEND_URL` | Exact deployed frontend origin, such as `https://<frontend-project>.vercel.app`; comma-separate any explicitly allowed origins. |
-| `AI_SERVICE_URL` | HTTPS base URL for the AWS FastAPI service: `https://ai-prepnova.duckdns.org`. |
+| `AI_SERVICE_URL` | HTTPS base URL for the AWS FastAPI service: `https://ai-PrepBuddy.duckdns.org`. |
 | `AI_SERVICE_API_KEY` | Shared random secret; set the same value in the backend and `AIService/.env`. |
 | `AI_SERVICE_TIMEOUT_MS` | Backend timeout for calls to the AI service; currently defaults to 30000 ms. |
 | `DEEPGRAM_API_KEY` | Required for voice interview token generation. |
@@ -39,7 +39,7 @@ VITE_API_URL=https://<backend-project>.vercel.app
 
 Do not include a trailing slash. Redeploy the frontend after changing this variable. Add secrets through Vercel project settings; do not commit them to `.env` files.
 
-Set `AI_SERVICE_URL` and `AI_SERVICE_API_KEY` in the backend Vercel project. Ensure `AI_SERVICE_API_KEY` matches the value in `AIService/.env`, then redeploy the backend. The AI service health endpoint is `https://ai-prepnova.duckdns.org/health`.
+Set `AI_SERVICE_URL` and `AI_SERVICE_API_KEY` in the backend Vercel project. Ensure `AI_SERVICE_API_KEY` matches the value in `AIService/.env`, then redeploy the backend. The AI service health endpoint is `https://ai-PrepBuddy.duckdns.org/health`.
 
 ## Deployment order and smoke checks
 
@@ -51,7 +51,7 @@ Set `AI_SERVICE_URL` and `AI_SERVICE_API_KEY` in the backend Vercel project. Ens
 
 ## Current Vercel constraints
 
-- Vercel Functions cap request and response bodies at **4.5 MB**. PrepNova's backend currently accepts PDF uploads up to 10 MB and the frontend advertises 5 MB, so uploads above Vercel's function payload limit will be rejected before Express sees them. Use a direct-to-object-storage upload flow or host the API somewhere that supports the intended upload size before treating large PDF uploads as production-ready.
+- Vercel Functions cap request and response bodies at **4.5 MB**. PrepBuddy's backend currently accepts PDF uploads up to 10 MB and the frontend advertises 5 MB, so uploads above Vercel's function payload limit will be rejected before Express sees them. Use a direct-to-object-storage upload flow or host the API somewhere that supports the intended upload size before treating large PDF uploads as production-ready.
 - The live speech flow opens its WebSocket from the browser directly to Deepgram; the backend only issues the short-lived token. This does not require hosting a WebSocket server on Vercel.
 - Keep the API and database in nearby regions when selecting Vercel and MongoDB regions. The AI service can remain on AWS; the backend calls it over HTTPS.
 

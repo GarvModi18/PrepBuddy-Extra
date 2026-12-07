@@ -1,19 +1,19 @@
-# PrepNova: Master Team-Wise Contribution & Implementation Report
+# PrepBuddy: Master Team-Wise Contribution & Implementation Report
 
-**Project Title:** PrepNova — RAG-Based Adaptive Mock Interview Platform  
+**Project Title:** PrepBuddy — RAG-Based Adaptive Mock Interview Platform  
 **Academic Context:** MSc (IT) — Service-Oriented Architecture & Distributed Systems  
 **Evaluation Level:** Final Technical & Project Implementation Audit  
 **Date of Audit:** October 2026  
-**Audited Repository:** `d:\Jaimin_Files\Sem3\SOA\PrepNova`
+**Audited Repository:** `d:\Jaimin_Files\Sem3\SOA\PrepBuddy`
 
 ---
 
 ## Executive Summary
 
-This report delivers a technically precise, evidence-based project audit documenting the contributions of all **8 team members** of the **PrepNova** project. It synthesizes the original responsibilities assigned in our **Day 1 Presentation (Slide 7)**, official status reports (`docs/7_PrepNova_BiWeekly_Status_Report_2_Code.tex`), the active repository implementation across three primary tiers (React/Vite frontend, Node.js/Express backend, Python FastAPI AI microservice), and our automated test verification suite.
+This report delivers a technically precise, evidence-based project audit documenting the contributions of all **8 team members** of the **PrepBuddy** project. It synthesizes the original responsibilities assigned in our **Day 1 Presentation (Slide 7)**, official status reports (`docs/7_PrepBuddy_BiWeekly_Status_Report_2_Code.tex`), the active repository implementation across three primary tiers (React/Vite frontend, Node.js/Express backend, Python FastAPI AI microservice), and our automated test verification suite.
 
 ### Key Audit Findings
-1. **Full-Stack Implementation Reality:** PrepNova is a fully realized distributed application consisting of an Express 5 API gateway on port 5000, a Python FastAPI microservice on port 8000, and a React 18 / Vite 5 client on port 5173, backed by MongoDB community persistence and a local ChromaDB persistent vector database.
+1. **Full-Stack Implementation Reality:** PrepBuddy is a fully realized distributed application consisting of an Express 5 API gateway on port 5000, a Python FastAPI microservice on port 8000, and a React 18 / Vite 5 client on port 5173, backed by MongoDB community persistence and a local ChromaDB persistent vector database.
 2. **AI & RAG Integration Verified:** The connection between the Node.js backend and the Python FastAPI microservice is live and fully implemented through `backend/src/services/aiService.client.js`. Digital PDF resumes and job descriptions are parsed via PyMuPDF/OCR, decomposed into typed semantic chunks, embedded with Hugging Face's `BAAI/bge-small-en-v1.5` model, stored in ChromaDB with strict user metadata isolation, and retrieved across 7 distinct context modes by compiled LangGraph state machines.
 3. **Automated Verification:** The project features an automated testing suite comprising **119 automated tests across 14 test suites** (9 unit suites, 5 integration suites) with a **100% pass rate**, alongside a 346-line live end-to-end audit script (`live_e2e_audit.js`).
 4. **Git Authorship vs. Academic Responsibility:** While code was pushed to GitHub through four primary accounts (`Varunee Agrawal`, `devpatel`, `Jaimin Trivedi`, and `Krisha Shah`), official university status report records confirm that all eight members were allocated and actively developed their respective functional modules. This report transparently separates *verified code implementation* from *individual personal authorship*, preserving academic integrity.
@@ -134,7 +134,7 @@ Hardi's MetricCards calculate readiness % and render performance summaries -> UI
 - **Authorship Verification:** **Individual ownership unverified in Git.** (The code exists and is operational, but Git commits were submitted under `Varunee Agrawal` and `Jaimin Trivedi`; documented via Status Report 2).
 
 #### G. Presentation-Ready Explanation (30–60 Seconds)
-> "In PrepNova, I was responsible for the candidate authentication views, user dashboard, and global UI design system. On the client side, I built the responsive login and registration interfaces using React, styled with our Slate and Indigo SaaS design tokens. I integrated client-side form validation, accessible error feedback, and OAuth initiation. On the candidate dashboard, I implemented real-time metric cards that render interview readiness, average scores, and recent practice sessions by consuming our backend analytics API. I also established the global ThemeContext, allowing seamless light and dark mode toggling persisted in localStorage. My work ensures that candidates experience an intuitive, accessible, and professional workspace from their very first interaction."
+> "In PrepBuddy, I was responsible for the candidate authentication views, user dashboard, and global UI design system. On the client side, I built the responsive login and registration interfaces using React, styled with our Slate and Indigo SaaS design tokens. I integrated client-side form validation, accessible error feedback, and OAuth initiation. On the candidate dashboard, I implemented real-time metric cards that render interview readiness, average scores, and recent practice sessions by consuming our backend analytics API. I also established the global ThemeContext, allowing seamless light and dark mode toggling persisted in localStorage. My work ensures that candidates experience an intuitive, accessible, and professional workspace from their very first interaction."
 
 #### H. Likely Viva Questions & Answers
 - **Q1: How does your frontend manage authentication state and protected routes?**  
@@ -330,7 +330,7 @@ Returns final report payload to frontend.
 2. **Text Normalization:** Built `AIService/app/services/document/cleaner.py` and `services/processing/normalizer.py`, eliminating irregular control characters, null bytes, and non-ASCII artifacts.
 3. **Section-Aware Chunker:** Co-implemented `AIService/app/services/processing/chunker.py` (447 lines), translating structured Pydantic `Resume` objects into typed `InterviewDocument` semantic chunks with metadata tagging (`section: 'skills'`, `section: 'projects'`).
 4. **Embedding Generation Engine:** Created `AIService/app/services/embeddings/service.py`, integrating Hugging Face's `BAAI/bge-small-en-v1.5` on CPU with normalized vectors.
-5. **Repository Management:** Created the GitHub repository (`Krisha4801/PrepNova`) and committed initial academic project proposals and 14-week plans.
+5. **Repository Management:** Created the GitHub repository (`Krisha4801/PrepBuddy`) and committed initial academic project proposals and 14-week plans.
 
 #### D. Evidence From the Repository
 - **File Paths:**
@@ -520,7 +520,7 @@ ChatGroq generates single non-repeating technical question -> Returns GeneratedQ
 ```text
 Candidate signs in via Google -> Jaimin's oauth.controller initiates PKCE (S256) -> 
 Redirects to Google -> Callback validates state & verifies Google RS256 signature -> 
-Links user in MongoDB -> Issues single-use handoff ticket -> Exchanges ticket for PrepNova JWT -> 
+Links user in MongoDB -> Issues single-use handoff ticket -> Exchanges ticket for PrepBuddy JWT -> 
 Candidate uploads resume -> Express forwards buffer via AiServiceClient to FastAPI -> 
 ChromaDB indexes chunks -> Candidate starts interview -> AiServiceClient calls LangGraph -> 
 Evaluates turn via 5-part rubric judge -> Saves transcript to MongoDB -> 
@@ -546,7 +546,7 @@ Increments tokenVersion if password reset -> Live E2E script verifies zero regre
 
 ## 3. System-Level Integration & Traceability Map
 
-The table below traces how the 8 assigned areas connect end-to-end to deliver the complete PrepNova interview experience:
+The table below traces how the 8 assigned areas connect end-to-end to deliver the complete PrepBuddy interview experience:
 
 | Step / Workflow | Frontend Component & Owner | Backend Route / Controller & Owner | AI Microservice / Persistence & Owner | Integration Boundary & Verification |
 |---|---|---|---|---|
@@ -592,7 +592,7 @@ The table below traces how the 8 assigned areas connect end-to-end to deliver th
 | **Automated Test Results** | **119 Tests, 14 Test Suites, 100% Passing.** |
 | **Live End-to-End Audit** | `backend/scripts/live_e2e_audit.js` — 346 lines, 7 lifecycle sections verified live. |
 | **Verified Individual Authorship** | `Varunee Agrawal` (Frontend commits), `devpatel` (AI service, JD, LangGraph), `Jaimin Trivedi` (Backend auth, OAuth, orchestration, tests), `Krisha Shah` (Repository owner & project docs). |
-| **Verified Roles via Documentation** | `Hardi Dhadhal` (Frontend 1), `Shruti Makwana` (Frontend 2), `Kush Dani` (Backend 2), `Garv Modi` (AI 2) fully documented in university status reports (`7_PrepNova_BiWeekly_Status_Report_2_Code.tex`). |
+| **Verified Roles via Documentation** | `Hardi Dhadhal` (Frontend 1), `Shruti Makwana` (Frontend 2), `Kush Dani` (Backend 2), `Garv Modi` (AI 2) fully documented in university status reports (`7_PrepBuddy_BiWeekly_Status_Report_2_Code.tex`). |
 | **Documentation Deliverables Created** | 1. `TEAM_CONTRIBUTION_REPORT.md`<br>2. `CONTRIBUTION_MATRIX.md`<br>3. `TEAM_PRESENTATION_SCRIPTS.md`<br>4. `IMPLEMENTATION_EVIDENCE.md` in `docs/team-contributions/`. |
 
 ---

@@ -414,7 +414,7 @@ describe("Interview Lifecycle & History Integration Tests", () => {
 
       assert.strictEqual(res.status, 200);
       assert.ok(res.headers["content-type"].includes("text/html"));
-      assert.ok(typeof res.data === "string" && res.data.includes("PrepNova Mock Interview Performance Report"));
+      assert.ok(typeof res.data === "string" && res.data.includes("PrepBuddy Mock Interview Performance Report"));
     });
   });
 
@@ -427,7 +427,7 @@ describe("Interview Lifecycle & History Integration Tests", () => {
         body: {
           targetRole: "Senior Full Stack Engineer",
           experienceLevel: "Senior (5+ years)",
-          organization: "PrepNova Tech",
+          organization: "PrepBuddy Tech",
           bio: "Specializing in distributed cloud systems and reactive interfaces."
         }
       });
@@ -435,7 +435,7 @@ describe("Interview Lifecycle & History Integration Tests", () => {
       assert.strictEqual(res.status, 200);
       assert.strictEqual(res.data.success, true);
       assert.strictEqual(res.data.user.targetRole, "Senior Full Stack Engineer");
-      assert.strictEqual(res.data.user.organization, "PrepNova Tech");
+      assert.strictEqual(res.data.user.organization, "PrepBuddy Tech");
 
       // Verify GET /api/auth/me returns updated data
       const meRes = await request("/api/auth/me", {

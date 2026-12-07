@@ -1,141 +1,207 @@
-const { describe, it } = require("node:test");
-const assert = require("node:assert");
+const { describe, it, afterEach } = require("node:test");
+const assert = require("node:assert/strict");
 const { validateSectionBatch } = require("../../src/validators/interview.validator");
+const {
+  generateSectionBatchFallback,
+  getOrGenerateSectionBatch,
+  advanceToNextPrimaryQuestion,
+  markBatchQuestionStatus
+} = require("../../src/services/interviewBatch.service");
+const { aiServiceClient } = require("../../src/services/aiService.client");
 
-describe("Section-Wise Batch Generation & Persistence Unit Tests", () => {
-  it("should validate and persist an introduction batch with 1 primary question", () => {
-    const introBatch = {
-      sectionId: "introduction",
-      generationMode: "6",
-      plannedPrimaryQuestionCount: 1,
-      generationVersion: 1,
-      questions: [
-        {
-          questionId: "q_sess123_introduction_1",
-          sectionId: "introduction",
-          order: 1,
-          type: "primary",
-          objective: "Assess communication structure and alignment with target role",
-          difficulty: "intermediate",
-          text: "Hello! To get started, could you please introduce yourself and highlight your relevant experience?",
-          contextReferences: ["role"],
-          status: "asked"
-        }
+function createMockSession(overrides = {}) {
+  let saveCalls = 0;
+  let modifiedFields = [];
+  const session = {
+    sessionId: "sess_batch_test",
+    userId: "user_1",
+    role: "Backend Engineer",
+    difficulty: "intermediate",
+    mode: "role",
+    practiceMode: "complete",
+    questionCountMode: "3",
+    selectedSections: [],
+    currentSectionId: "introduction",
+    currentBatchQuestionIndex: 0,
+    plannedSectionCounts: { introduction: 1, projects: 2 },
+    blueprint: {
+      sections: [
+        { id: "introduction", title: "Introduction", applicable: true, planned_primary_question_count: 1 },
+        { id: "projects", title: "Projects", applicable: true, planned_primary_question_count: 2 }
       ]
-    };
+    },
+    sectionBatches: [],
+    questions: [],
+    markModified(field) {
+      modifiedFields.push(field);
+    },
+    async save() {
+      saveCalls += 1;
+      return this;
+    },
+    getSaveCalls: () => saveCalls,
+    getModifiedFields: () => modifiedFields,
+    ...overrides
+  };
+  return session;
+}
 
-    const validation = validateSectionBatch(introBatch);
-    assert.strictEqual(validation.valid, true);
-    assert.strictEqual(introBatch.questions.length, 1);
-    assert.strictEqual(introBatch.questions[0].status, "asked");
+describe("Section-Wise Batch Generation, Persistence & Progression Tests", () => {
+  const originalGenerateSectionBatch = aiServiceClient.generateSectionBatch;
+
+  afterEach(() => {
+    aiServiceClient.generateSectionBatch = originalGenerateSectionBatch;
   });
 
-  it("should validate and persist a multi-question technical section batch", () => {
-    const projectsBatch = {
+  it("reuses an existing persisted section batch without re-calling AI service", async () => {
+    let aiCalled = false;
+    aiServiceClient.generateSectionBatch = async () => {
+      aiCalled = true;
+      return null;
+    };
+
+    const existingBatch = {
       sectionId: "projects",
       generationMode: "3",
-      plannedPrimaryQuestionCount: 3,
-      generationVersion: 1,
+      plannedPrimaryQuestionCount: 1,
       questions: [
         {
-          questionId: "q_sess123_projects_1",
+          questionId: "q_existing_1",
           sectionId: "projects",
           order: 1,
           type: "primary",
-          objective: "Assess architectural ownership",
-          difficulty: "intermediate",
-          text: "Can you walk me through the architecture and your specific personal contributions to a significant project?",
-          contextReferences: ["resume"],
-          status: "pending"
-        },
-        {
-          questionId: "q_sess123_projects_2",
-          sectionId: "projects",
-          order: 2,
-          type: "primary",
-          objective: "Assess trade-offs and debugging",
-          difficulty: "intermediate",
-          text: "What was the most challenging technical decision or trade-off you faced in that project, and why?",
-          contextReferences: ["resume"],
-          status: "pending"
-        },
-        {
-          questionId: "q_sess123_projects_3",
-          sectionId: "projects",
-          order: 3,
-          type: "primary",
-          objective: "Assess testing and component boundaries",
-          difficulty: "intermediate",
-          text: "How did you design the component boundaries and data contracts to ensure maintainability?",
-          contextReferences: ["resume"],
+          text: "Walk me through your project architecture.",
           status: "pending"
         }
       ]
     };
 
-    const validation = validateSectionBatch(projectsBatch);
-    assert.strictEqual(validation.valid, true);
-    assert.strictEqual(projectsBatch.questions.length, 3);
+    const session = createMockSession({ sectionBatches: [existingBatch] });
+    const batch = await getOrGenerateSectionBatch(session, "projects");
 
-    // Verify ordering and section isolation
-    projectsBatch.questions.forEach((q, idx) => {
-      assert.strictEqual(q.sectionId, "projects");
-      assert.strictEqual(q.order, idx + 1);
-      assert.strictEqual(q.status, "pending");
+    assert.equal(aiCalled, false);
+    assert.equal(batch, existingBatch);
+    assert.equal(session.getSaveCalls(), 0);
+  });
+
+  it("calls AI service, normalizes snake_case fields, validates, and persists new section batch", async () => {
+    aiServiceClient.generateSectionBatch = async (params) => {
+      assert.equal(params.sectionId, "projects");
+      assert.equal(params.plannedPrimaryQuestionCount, 2);
+      return {
+        section_id: "projects",
+        generation_mode: "3",
+        planned_primary_question_count: 2,
+        generation_version: 2,
+        questions: [
+          {
+            question_id: "q_proj_1",
+            section_id: "projects",
+            order: 1,
+            text: "How did you architect data partitioning in your project?",
+            context_references: ["resume"]
+          },
+          {
+            question_id: "q_proj_2",
+            section_id: "projects",
+            order: 2,
+            text: "What trade-offs guided your caching invalidation strategy?",
+            context_references: ["resume"]
+          }
+        ]
+      };
+    };
+
+    const session = createMockSession();
+    const batch = await getOrGenerateSectionBatch(session, "projects");
+
+    assert.equal(validateSectionBatch(batch).valid, true);
+    assert.equal(batch.questions.length, 2);
+    assert.equal(batch.generationVersion, 2);
+    assert.equal(batch.questions[0].status, "pending");
+    assert.equal(session.sectionBatches.length, 1);
+    assert.equal(session.getSaveCalls(), 1);
+    assert.ok(session.getModifiedFields().includes("sectionBatches"));
+  });
+
+  it("falls back to deterministic section batch when AI service fails or returns empty", async () => {
+    aiServiceClient.generateSectionBatch = async () => {
+      throw new Error("AI Service unreachable");
+    };
+
+    const session = createMockSession();
+    const batch = await getOrGenerateSectionBatch(session, "projects");
+
+    assert.equal(validateSectionBatch(batch).valid, true);
+    assert.equal(batch.questions.length, 2);
+    assert.equal(session.getSaveCalls(), 1);
+    batch.questions.forEach((q, idx) => {
+      assert.equal(q.sectionId, "projects");
+      assert.equal(q.order, idx + 1);
+      assert.equal(q.status, "pending");
     });
   });
 
-  it("should advance question state one-by-one from pending to asked", () => {
-    const batch = {
-      sectionId: "skills",
-      questions: [
-        { questionId: "q1", sectionId: "skills", order: 1, status: "pending", text: "Question 1" },
-        { questionId: "q2", sectionId: "skills", order: 2, status: "pending", text: "Question 2" }
-      ]
-    };
+  it("generates distinct deterministic fallback questions for custom sections", () => {
+    const session = createMockSession({ role: "Platform Engineer", difficulty: "advanced" });
+    const fallback = generateSectionBatchFallback(session, "custom_graphql_federation", 2);
 
-    // Candidate is served Question 1
-    const q1 = batch.questions.find((q) => q.status === "pending");
-    assert.ok(q1);
-    assert.strictEqual(q1.questionId, "q1");
-    q1.status = "asked";
-
-    // Next pending is Question 2
-    const q2 = batch.questions.find((q) => q.status === "pending");
-    assert.ok(q2);
-    assert.strictEqual(q2.questionId, "q2");
-    q2.status = "asked";
-
-    // No pending questions remain in this batch
-    const q3 = batch.questions.find((q) => q.status === "pending");
-    assert.strictEqual(q3, undefined);
+    assert.equal(validateSectionBatch(fallback).valid, true);
+    assert.equal(fallback.questions.length, 2);
+    assert.equal(fallback.questions[0].sectionId, "custom_graphql_federation");
   });
 
-  it("should detect section completion and transition to next applicable section", () => {
-    const applicableSections = [
-      { id: "introduction", applicable: true },
-      { id: "projects", applicable: true },
-      { id: "skills", applicable: true }
-    ];
+  it("advances primary questions sequentially across sections and returns null when exhausted", async () => {
+    aiServiceClient.generateSectionBatch = async (params) => ({
+      sectionId: params.sectionId,
+      questions: [
+        {
+          questionId: `q_${params.sectionId}_1`,
+          sectionId: params.sectionId,
+          order: 1,
+          text: `Primary question 1 for ${params.sectionId} architecture?`,
+          status: "pending"
+        },
+        {
+          questionId: `q_${params.sectionId}_2`,
+          sectionId: params.sectionId,
+          order: 2,
+          text: `Primary question 2 for ${params.sectionId} trade-offs?`,
+          status: "pending"
+        }
+      ]
+    });
 
-    let currentSectionId = "introduction";
+    const session = createMockSession({
+      currentSectionId: "introduction",
+      sectionBatches: [
+        {
+          sectionId: "introduction",
+          questions: [
+            { questionId: "q_intro_1", sectionId: "introduction", order: 1, text: "Introduce yourself.", status: "asked" }
+          ]
+        }
+      ],
+      questions: [{ questionId: "q_intro_1", sectionId: "introduction", question: "Introduce yourself." }]
+    });
 
-    // Helper simulating section transition
-    function getNextSection(currSecId) {
-      const idx = applicableSections.findIndex((s) => s.id === currSecId);
-      if (idx >= 0 && idx + 1 < applicableSections.length) {
-        return applicableSections[idx + 1].id;
-      }
-      return null;
-    }
+    const firstProj = await advanceToNextPrimaryQuestion(session);
+    assert.ok(firstProj);
+    assert.equal(firstProj.sectionId, "projects");
+    assert.equal(firstProj.questionId, "q_projects_1");
+    assert.equal(session.currentSectionId, "projects");
 
-    currentSectionId = getNextSection(currentSectionId);
-    assert.strictEqual(currentSectionId, "projects");
+    markBatchQuestionStatus(session, firstProj, "answered");
+    assert.equal(session.sectionBatches[1].questions[0].status, "answered");
 
-    currentSectionId = getNextSection(currentSectionId);
-    assert.strictEqual(currentSectionId, "skills");
+    const secondProj = await advanceToNextPrimaryQuestion(session);
+    assert.ok(secondProj);
+    assert.equal(secondProj.questionId, "q_projects_2");
 
-    currentSectionId = getNextSection(currentSectionId);
-    assert.strictEqual(currentSectionId, null, "After last section, returns null to complete interview");
+    markBatchQuestionStatus(session, secondProj, "skipped");
+    assert.equal(session.sectionBatches[1].questions[1].status, "skipped");
+
+    const afterLast = await advanceToNextPrimaryQuestion(session);
+    assert.equal(afterLast, null);
   });
 });

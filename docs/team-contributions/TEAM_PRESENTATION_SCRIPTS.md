@@ -1,13 +1,13 @@
-# PrepNova: Team Presentation Scripts, Viva Guide & Faculty Q&A
+# PrepBuddy: Team Presentation Scripts, Viva Guide & Faculty Q&A
 
-This document provides presentation-ready, academically rigorous speaking scripts and technical viva defense preparation for all **8 team members of PrepNova**, tailored for an MSc IT project examination.
+This document provides presentation-ready, academically rigorous speaking scripts and technical viva defense preparation for all **8 team members of PrepBuddy**, tailored for an MSc IT project examination.
 
 ---
 
 ## Part 1: Individual Presentation Scripts (30–60 Seconds Each)
 
 ### 1. Hardi Dhadhal — Frontend: Authentication, Dashboard & General UI
-> "Good morning, respected faculty. I was responsible for the candidate authentication views, user dashboard, and global UI design system in PrepNova. On the client side, I built the responsive login and registration interfaces using React, styled with our Slate and Indigo SaaS design tokens. I integrated client-side form validation, accessible error feedback, and OAuth initiation. On the candidate dashboard, I implemented real-time metric cards that render interview readiness, average scores, and recent practice sessions by consuming our backend analytics API. I also established the global ThemeContext, allowing seamless light and dark mode toggling persisted in localStorage. My work ensures that candidates experience an intuitive, accessible, and professional workspace from their very first interaction."
+> "Good morning, respected faculty. I was responsible for the candidate authentication views, user dashboard, and global UI design system in PrepBuddy. On the client side, I built the responsive login and registration interfaces using React, styled with our Slate and Indigo SaaS design tokens. I integrated client-side form validation, accessible error feedback, and OAuth initiation. On the candidate dashboard, I implemented real-time metric cards that render interview readiness, average scores, and recent practice sessions by consuming our backend analytics API. I also established the global ThemeContext, allowing seamless light and dark mode toggling persisted in localStorage. My work ensures that candidates experience an intuitive, accessible, and professional workspace from their very first interaction."
 
 ### 2. Shruti Makwana — Frontend: Interview Interface & Flow
 > "Respected faculty, my responsibility focused on the live interview environment and multi-step session setup flow. I implemented the interactive `InterviewPage`, which guides the candidate turn-by-turn through AI-generated questions with a live countdown timer and progress ribbon. I built the input layer supporting both written technical answers in a monospace editor and voice transcription visualizers using browser speech APIs. To make configuration straightforward, I engineered the multi-step `SessionSetup` flow, allowing users to toggle between 7 distinct context combinations—such as resume-only, JD-only, or role-based tracks. Once an interview completes, my results component displays an interactive 5-part rubric radar breakdown, highlighting specific candidate strengths and improvement areas."
@@ -116,8 +116,8 @@ This document provides presentation-ready, academically rigorous speaking script
 
 ## Part 3: Five Key Faculty Questions for the Entire Team
 
-### Q1: What makes PrepNova an 'agentic' RAG system rather than a standard LLM wrapper?
-> **Team Answer:** "A simple LLM wrapper takes a single prompt and returns a completion without validation, grounding, or state transitions. PrepNova implements an agentic architecture using LangGraph StateGraphs. Our workflow dynamically inspects available state, validates one of 7 context combinations, selectively routes retrieval queries across isolated ChromaDB vectors (resume chunks, job description requirements, or role knowledge bases), evaluates retrieved relevance, and dynamically alters difficulty across multi-turn sessions based on a deterministic 5-part rubric judge. The system persists state, detects duplicates, and executes deterministic fallbacks if external LLMs are unavailable."
+### Q1: What makes PrepBuddy an 'agentic' RAG system rather than a standard LLM wrapper?
+> **Team Answer:** "A simple LLM wrapper takes a single prompt and returns a completion without validation, grounding, or state transitions. PrepBuddy implements an agentic architecture using LangGraph StateGraphs. Our workflow dynamically inspects available state, validates one of 7 context combinations, selectively routes retrieval queries across isolated ChromaDB vectors (resume chunks, job description requirements, or role knowledge bases), evaluates retrieved relevance, and dynamically alters difficulty across multi-turn sessions based on a deterministic 5-part rubric judge. The system persists state, detects duplicates, and executes deterministic fallbacks if external LLMs are unavailable."
 
 ### Q2: How do you handle cross-tenant data privacy and security when multiple candidates upload resumes?
 > **Team Answer:** "We enforce security at three distinct architectural boundaries:
@@ -162,7 +162,7 @@ This document provides presentation-ready, academically rigorous speaking script
 
 ```text
 ====================================================================================================
-                        PREPNOVA — 8-MEMBER TECHNICAL RESPONSIBILITY BREAKDOWN
+                        PrepBuddy — 8-MEMBER TECHNICAL RESPONSIBILITY BREAKDOWN
 ====================================================================================================
 
 [FRONTEND WORKSTREAM]
@@ -202,7 +202,7 @@ To maintain absolute academic integrity, the team should avoid making these unsu
 2. **DO NOT claim that the 14-week project plan is 100% completed.**
    - *Reality:* Phase 1 through Phase 4 (Core MVP, RAG foundation, LangGraph workflows, authentication, analytics, and testing) are complete. Weeks 9–14 features—such as automated CI/CD deployment pipelines, cloud vector hosting on Pinecone, and multi-tenant billing—remain planned extended roadmap items.
 3. **DO NOT claim that every team member made equal Git commits under their personal name.**
-   - *Reality:* Git history shows commits authored primarily by four accounts (`Varunee`, `devpatel`, `Jaimin Trivedi`, and `Krisha`). The team must explain honestly that code was shared and committed via team workstations, and reference university status report documentation (`docs/7_PrepNova_BiWeekly_Status_Report_2_Code.tex`) to confirm individual task allocation.
+   - *Reality:* Git history shows commits authored primarily by four accounts (`Varunee`, `devpatel`, `Jaimin Trivedi`, and `Krisha`). The team must explain honestly that code was shared and committed via team workstations, and reference university status report documentation (`docs/7_PrepBuddy_BiWeekly_Status_Report_2_Code.tex`) to confirm individual task allocation.
 4. **DO NOT claim that Pinecone or OpenAI cloud APIs are active in production.**
    - *Reality:* The codebase is configured to run fully on local/open-source components: local ChromaDB for vector storage, Hugging Face `bge-small-en-v1.5` on CPU for embeddings, and Groq cloud API (`llama-3.3-70b-versatile` / `gpt-oss-120b`) for LLM inference.
 5. **DO NOT claim that ATS resume scoring performs deep ML parsing of employer ATS formats.**

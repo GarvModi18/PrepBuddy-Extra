@@ -1,8 +1,13 @@
 const crypto = require("crypto");
-const mongoose = require("mongoose");
 const JobDescription = require("../models/JobDescription");
-const DocumentChunk = require("../models/DocumentChunk");
 const { aiServiceClient } = require("../services/aiService.client");
+const {
+  getRequestUserId,
+  findOwnedDocument,
+  persistDocumentChunks,
+  deleteDocumentWithVectors,
+  rehydrateDocumentVectors
+} = require("../services/document.service");
 
 /**
  * Upload or paste, extract structured data, and index Job Description in ChromaDB.
@@ -10,7 +15,7 @@ const { aiServiceClient } = require("../services/aiService.client");
  */
 exports.extractAndIndexJd = async (req, res, next) => {
   try {
-    const userId = req.user ? String(req.user._id || req.user.id) : null;
+    const userId = getRequestUserId(req);
     if (!userId) {
       return res.status(401).json({
         success: false,
@@ -32,7 +37,6 @@ exports.extractAndIndexJd = async (req, res, next) => {
     const documentId = `jd_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
     const shouldIndex = req.body.index !== "false" && req.body.index !== false;
 
-    // Forward to Python FastAPI AI service
     const aiResult = await aiServiceClient.extractJd({
       fileBuffer,
       filename,
@@ -52,7 +56,6 @@ exports.extractAndIndexJd = async (req, res, next) => {
     const parsedJd = aiResult.jd;
     const jobInfo = parsedJd.job_info || {};
 
-    // Persist in MongoDB
     const jdRecord = await JobDescription.create({
       userId,
       documentId,
@@ -66,34 +69,12 @@ exports.extractAndIndexJd = async (req, res, next) => {
       chunksCount: aiResult.chunks_count || 0
     });
 
-    // Durably persist JD chunks in DocumentChunk collection
-    if (Array.isArray(aiResult.chunks) && aiResult.chunks.length > 0) {
-      const chunkOps = aiResult.chunks.map((c, idx) => ({
-        updateOne: {
-          filter: {
-            userId,
-            documentType: "jd",
-            documentId,
-            chunkIndex: c.chunk_index ?? idx
-          },
-          update: {
-            $set: {
-              userId,
-              documentType: "jd",
-              documentId,
-              chunkIndex: c.chunk_index ?? idx,
-              chunkId: c.chunk_id || `jd:${userId}:${documentId}:${c.chunk_index ?? idx}`,
-              content: c.content,
-              section: c.section || "general",
-              embedding: c.embedding || [],
-              metadata: c.metadata || {}
-            }
-          },
-          upsert: true
-        }
-      }));
-      await DocumentChunk.bulkWrite(chunkOps);
-    }
+    await persistDocumentChunks({
+      userId,
+      documentType: "jd",
+      documentId,
+      chunks: aiResult.chunks
+    });
 
     res.status(201).json({
       success: true,
@@ -111,7 +92,7 @@ exports.extractAndIndexJd = async (req, res, next) => {
  */
 exports.getMyJds = async (req, res, next) => {
   try {
-    const userId = req.user ? String(req.user._id || req.user.id) : null;
+    const userId = getRequestUserId(req);
     const jds = await JobDescription.find({ userId }).sort({ createdAt: -1 });
 
     res.json({
@@ -130,26 +111,15 @@ exports.getMyJds = async (req, res, next) => {
  */
 exports.getJdById = async (req, res, next) => {
   try {
-    const userId = req.user ? String(req.user._id || req.user.id) : null;
-    const { documentId } = req.params;
-
-    const query = mongoose.Types.ObjectId.isValid(documentId)
-      ? { $or: [{ documentId }, { _id: documentId }] }
-      : { documentId };
-
-    const jd = await JobDescription.findOne(query);
-    if (!jd) {
-      return res.status(404).json({
-        success: false,
-        error: "Job description not found."
-      });
-    }
-
-    if (String(jd.userId) !== userId) {
-      return res.status(403).json({
-        success: false,
-        error: "Access denied. You do not own this document."
-      });
+    const userId = getRequestUserId(req);
+    const { doc: jd, errorStatus, errorMessage } = await findOwnedDocument(
+      JobDescription,
+      req.params.documentId,
+      userId,
+      "Job description not found."
+    );
+    if (errorStatus) {
+      return res.status(errorStatus).json({ success: false, error: errorMessage });
     }
 
     res.json({
@@ -167,38 +137,23 @@ exports.getJdById = async (req, res, next) => {
  */
 exports.deleteJd = async (req, res, next) => {
   try {
-    const userId = req.user ? String(req.user._id || req.user.id) : null;
-    const { documentId } = req.params;
-
-    const query = mongoose.Types.ObjectId.isValid(documentId)
-      ? { $or: [{ documentId }, { _id: documentId }] }
-      : { documentId };
-
-    const jd = await JobDescription.findOne(query);
-    if (!jd) {
-      return res.status(404).json({
-        success: false,
-        error: "Job description not found."
-      });
+    const userId = getRequestUserId(req);
+    const { doc: jd, errorStatus, errorMessage } = await findOwnedDocument(
+      JobDescription,
+      req.params.documentId,
+      userId,
+      "Job description not found."
+    );
+    if (errorStatus) {
+      return res.status(errorStatus).json({ success: false, error: errorMessage });
     }
 
-    if (String(jd.userId) !== userId) {
-      return res.status(403).json({
-        success: false,
-        error: "Access denied. You do not own this document."
-      });
-    }
-
-    if (jd.indexedInChroma) {
-      try {
-        await aiServiceClient.deleteUserDocument({ userId, documentId });
-      } catch (chromaErr) {
-        console.warn(`[ChromaDB] Vector deletion warning for ${documentId}:`, chromaErr.message);
-      }
-    }
-
-    await JobDescription.deleteOne({ _id: jd._id });
-    await DocumentChunk.deleteMany({ userId, documentId });
+    await deleteDocumentWithVectors({
+      Model: JobDescription,
+      doc: jd,
+      userId,
+      documentId: req.params.documentId
+    });
 
     res.json({
       success: true,
@@ -215,63 +170,31 @@ exports.deleteJd = async (req, res, next) => {
  */
 exports.rehydrateJobDescription = async (req, res, next) => {
   try {
-    const userId = req.user ? String(req.user._id || req.user.id) : null;
-    const { documentId } = req.params;
-
-    const query = mongoose.Types.ObjectId.isValid(documentId)
-      ? { $or: [{ documentId }, { _id: documentId }] }
-      : { documentId };
-
-    const jd = await JobDescription.findOne(query);
-    if (!jd) {
-      return res.status(404).json({
-        success: false,
-        error: "Job description not found."
-      });
-    }
-
-    // Strict user ownership check
-    if (String(jd.userId) !== userId) {
-      return res.status(403).json({
-        success: false,
-        error: "Access denied. You do not own this document."
-      });
-    }
-
-    const chunks = await DocumentChunk.find({
+    const userId = getRequestUserId(req);
+    const { doc: jd, errorStatus, errorMessage } = await findOwnedDocument(
+      JobDescription,
+      req.params.documentId,
       userId,
-      documentId: jd.documentId,
-      documentType: "jd"
-    }).sort({ chunkIndex: 1 });
-
-    if (!chunks || chunks.length === 0) {
-      return res.status(404).json({
-        success: false,
-        error: "No stored vector chunks found for this job description to rehydrate."
-      });
+      "Job description not found."
+    );
+    if (errorStatus) {
+      return res.status(errorStatus).json({ success: false, error: errorMessage });
     }
 
-    const rehydrateResult = await aiServiceClient.rehydrateDocument({
+    const result = await rehydrateDocumentVectors({
+      doc: jd,
       userId,
-      documentId: jd.documentId,
       documentType: "jd",
-      chunks: chunks.map(c => ({
-        chunkId: c.chunkId,
-        chunkIndex: c.chunkIndex,
-        content: c.content,
-        section: c.section,
-        embedding: c.embedding,
-        metadata: c.metadata
-      }))
+      notFoundChunksMessage: "No stored vector chunks found for this job description to rehydrate."
     });
-
-    jd.indexedInChroma = true;
-    await jd.save();
+    if (result.errorStatus) {
+      return res.status(result.errorStatus).json({ success: false, error: result.errorMessage });
+    }
 
     res.json({
       success: true,
       message: "Job description vector index successfully rehydrated in ChromaDB.",
-      rehydratedChunksCount: rehydrateResult.rehydrated_chunks_count || chunks.length
+      rehydratedChunksCount: result.rehydratedChunksCount
     });
   } catch (err) {
     next(err);

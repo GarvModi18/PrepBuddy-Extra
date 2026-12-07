@@ -146,14 +146,15 @@ export default function useInterviewSession({
   const submitAnswer = (answer) => runTurn(() => interviewApi.submitAnswer(sessionId, answer));
 
   const endInterview = async () => {
+    let completionPayload = {};
     if (sessionId) {
       try {
-        await interviewApi.endSession(sessionId);
+        completionPayload = (await interviewApi.endSession(sessionId)) || {};
       } catch (_) {
-        // Ending is best-effort; the report is shown either way.
+        // Ending is best-effort; navigate to report view even if evaluation falls back to polling.
       }
     }
-    onComplete({}, { sessionId, currentQuestionIdx });
+    onComplete(completionPayload, { sessionId, currentQuestionIdx });
   };
 
   return {

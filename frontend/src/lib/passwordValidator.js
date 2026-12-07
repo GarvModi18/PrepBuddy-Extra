@@ -1,5 +1,5 @@
 /**
- * Shared Strong Password Validator for PrepNova Frontend
+ * Shared Strong Password Validator for PrepBuddy Frontend
  *
  * Rules:
  * 1. At least 6 characters long

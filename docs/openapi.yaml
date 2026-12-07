@@ -1,12 +1,12 @@
 openapi: 3.0.3
 info:
-  title: PrepNova REST API
-  description: Complete and verified OpenAPI 3.0.3 Specification for PrepNova - RAG-based Adaptive Mock Interview Platform.
+  title: PrepBuddy REST API
+  description: Complete and verified OpenAPI 3.0.3 Specification for PrepBuddy - RAG-based Adaptive Mock Interview Platform.
   version: 1.0.0
 servers:
   - url: http://localhost:5000/api
     description: Local Express Backend
-  - url: https://prepnova-api.onrender.com/api
+  - url: https://prepbuddy-api.onrender.com/api
     description: Production Cloud API
 
 paths:

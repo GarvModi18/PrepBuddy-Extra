@@ -11,14 +11,14 @@ async def lifespan(app: FastAPI):
     try:
         from app.services.role_knowledge.seed import seed_role_knowledge
         res = seed_role_knowledge(force=False)
-        print(f"[PrepNova Startup] Role knowledge check: {res.get('status')}, roles available: {len(res.get('roles_available', []))}")
+        print(f"[PrepBuddy Startup] Role knowledge check: {res.get('status')}, roles available: {len(res.get('roles_available', []))}")
     except Exception as e:
-        print(f"[PrepNova Startup] Warning: Role knowledge seeding encountered: {e}")
+        print(f"[PrepBuddy Startup] Warning: Role knowledge seeding encountered: {e}")
     yield
 
 
 app = FastAPI(
-    title="PrepNova AI Service",
+    title="PrepBuddy AI Service",
     version="0.1.0",
     lifespan=lifespan
 )
@@ -34,6 +34,6 @@ def health_check():
 
     return {
         "status": "ok",
-        "service": "prep-nova-ai-service",
+        "service": "prepbuddy-ai-service",
     }
 

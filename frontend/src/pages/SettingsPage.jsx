@@ -134,10 +134,10 @@ export default function SettingsPage() {
             difficulty,
             duration
           },
-          interviewHistory: JSON.parse(localStorage.getItem('prepNova_history') || '[]'),
-          resumeData: JSON.parse(localStorage.getItem('prepNova_resume') || '{}'),
-          savedSkills: JSON.parse(localStorage.getItem('prepnova_saved_skills') || '[]'),
-          customInterviews: JSON.parse(localStorage.getItem('prepnova_custom_config') || '{}')
+          interviewHistory: JSON.parse(localStorage.getItem('prepbuddy_history') || '[]'),
+          resumeData: JSON.parse(localStorage.getItem('prepbuddy_resume') || '{}'),
+          savedSkills: JSON.parse(localStorage.getItem('prepbuddy_saved_skills') || '[]'),
+          customInterviews: JSON.parse(localStorage.getItem('prepbuddy_custom_config') || '{}')
         };
 
         const jsonString = `data:text/json;charset=utf-8,${encodeURIComponent(
@@ -147,7 +147,7 @@ export default function SettingsPage() {
         downloadAnchor.setAttribute('href', jsonString);
         downloadAnchor.setAttribute(
           'download',
-          `prepnova_user_data_${new Date().toISOString().slice(0, 10)}.json`
+          `prepbuddy_user_data_${new Date().toISOString().slice(0, 10)}.json`
         );
         document.body.appendChild(downloadAnchor);
         downloadAnchor.click();
@@ -216,7 +216,7 @@ export default function SettingsPage() {
           </p>
         </div>
 
-        {/* SECTION 1 — PREFERENCES */}
+        {/* SECTION 1 â€” PREFERENCES */}
         <div className="bg-white dark:bg-[#081A3A] rounded-[18px] border border-[#E5E7EB] dark:border-white/10 p-6 shadow-[0_2px_8px_rgba(15,23,42,0.04)] space-y-5 transition-all duration-180">
           <div className="border-b border-[#E5E7EB] dark:border-white/10 pb-4">
             <div className="flex items-center gap-2">
@@ -261,7 +261,7 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        {/* SECTION 2 — INTERVIEW PREFERENCES */}
+        {/* SECTION 2 â€” INTERVIEW PREFERENCES */}
         <div className="bg-white dark:bg-[#081A3A] rounded-[18px] border border-[#E5E7EB] dark:border-white/10 p-6 shadow-[0_2px_8px_rgba(15,23,42,0.04)] space-y-5 transition-all duration-180">
           <div className="border-b border-[#E5E7EB] dark:border-white/10 pb-4">
             <div className="flex items-center gap-2">
@@ -297,7 +297,7 @@ export default function SettingsPage() {
                             : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white'
                         }`}
                       >
-                        {mode === 'Voice' ? '🎙️ Voice (selected)' : '✍️ Text'}
+                        {mode === 'Voice' ? 'ðŸŽ™ï¸ Voice (selected)' : 'âœï¸ Text'}
                       </button>
                     );
                   })}
@@ -364,7 +364,7 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        {/* SECTION 3 — PRIVACY & SECURITY */}
+        {/* SECTION 3 â€” PRIVACY & SECURITY */}
         <div className="bg-white dark:bg-[#081A3A] rounded-[18px] border border-[#E5E7EB] dark:border-white/10 p-6 shadow-[0_2px_8px_rgba(15,23,42,0.04)] space-y-5 transition-all duration-180">
           <div className="border-b border-[#E5E7EB] dark:border-white/10 pb-4">
             <div className="flex items-center gap-2">
@@ -379,7 +379,7 @@ export default function SettingsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Card 1 — Change Password */}
+            {/* Card 1 â€” Change Password */}
             <div 
               onClick={() => {
                 setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
@@ -413,7 +413,7 @@ export default function SettingsPage() {
               </div>
             </div>
 
-            {/* Card 2 — Download My Data */}
+            {/* Card 2 â€” Download My Data */}
             <div 
               onClick={handleDownloadData}
               role="button"
@@ -458,7 +458,7 @@ export default function SettingsPage() {
                 Delete Account
               </h3>
               <p className="text-[13px] font-normal text-[#64748B] dark:text-[#94A3B8] leading-[1.4] mt-0.5">
-                Permanently delete your PrepNova account, interview history, ATS reports, and all saved data.
+                Permanently delete your PrepBuddy account, interview history, ATS reports, and all saved data.
               </p>
             </div>
           </div>

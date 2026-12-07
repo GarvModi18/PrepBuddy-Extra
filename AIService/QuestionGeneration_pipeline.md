@@ -1,8 +1,8 @@
-# PrepNova Question Generation Architecture & Pipeline
+# PrepBuddy Question Generation Architecture & Pipeline
 
 ## 1. Overview & Architecture
 
-PrepNova features a deterministic, context-grounded, and adaptive question generation pipeline orchestrated through **LangGraph** within the Python FastAPI `AIService`. 
+PrepBuddy features a deterministic, context-grounded, and adaptive question generation pipeline orchestrated through **LangGraph** within the Python FastAPI `AIService`. 
 
 The pipeline ensures that:
 1. **Source Policy is strictly enforced**: The user's chosen interview configuration (Resume, Role, Job Description, or combinations thereof) deterministically governs what documents can be retrieved. Unselected or old documents from past sessions cannot pollute context.
@@ -56,7 +56,7 @@ flowchart TD
 
 ## 3. Supported Context Modes & Source Policies
 
-PrepNova supports 7 context combinations:
+PrepBuddy supports 7 context combinations:
 
 | Mode ID | Display Name | Permitted Sources | Excluded Sources | Required Inputs |
 | :--- | :--- | :--- | :--- | :--- |
@@ -161,6 +161,6 @@ cd AIService
 
 ### Test Coverage Summary:
 - **Suite 1: Source Policy & Mode Enforcement**: Validates that all 7 context modes strictly isolate their allowed sources and reject unpermitted document IDs.
-- **Suite 2: Blueprint Planning & Slot Rotation**: Verifies slot objective progression and focus topic rotation across turns 1–3.
+- **Suite 2: Blueprint Planning & Slot Rotation**: Verifies slot objective progression and focus topic rotation across turns 1â€“3.
 - **Suite 3: In-Session Duplicate Detection**: Validates exact matches, high-overlap rephrasings, and semantic duplicates (cosine similarity) are caught while distinct questions pass.
 - **Suite 4: End-to-End Workflow Invocation**: Validates LangGraph graph execution, output schema compliance, and metadata preservation.
